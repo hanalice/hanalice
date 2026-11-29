@@ -1,9 +1,10 @@
 # Posts Tagged With: #MCP
 
-Total: 15 posts
+Total: 16 posts
 
 ---
 
+- [2026-11-27] [202 Accepted 把回答丢掉了：2026-07-28 起 server 不能再发独立 JSON-RPC 请求](../posts/mcp_input_required_replaces_server_request.md)
 - [2026-11-25] [两个 401 同时刷新：旋转 refresh token 的并发重用会让授权失效](../posts/mcp_oauth_rotating_refresh_token_race.md)
 - [2026-11-20] [第一次 list 成功 ≠ 目录完整：nextCursor 没跟完，后页工具从未注册](../posts/mcp_list_pagination_cursor_not_drained.md)
 - [2026-11-18] [MCP 响应流错投：str(id) 合并了整数、字符串与 GET 哨兵](../posts/mcp_request_stream_id_key_collision.md)
