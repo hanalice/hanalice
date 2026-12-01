@@ -40,4 +40,4 @@
   <a href="./posts">All Posts →</a>
 </p>
 
-<!-- STATUS: HEALTHY, LAST_SYNC: 2026-11-30 09:48:21 -->
+<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-01 09:51:10 -->
