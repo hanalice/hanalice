@@ -1,6 +1,6 @@
 # Agent / MCP / Host 工程踩坑速查表
 
-> 把 [`posts/`](../posts) 中 2026-09 起的深度技术长文（共 29 篇）按主题压成「症状 → 一句话铁律」字典。平时无需通读长文，遇到对应症状再点链接查阅原文。  
+> 把 [`posts/`](../posts) 中 2026-09 起的深度技术长文（共 30 篇）按主题压成「症状 → 一句话铁律」字典。平时无需通读长文，遇到对应症状再点链接查阅原文。  
 > 写作与维护规范见 [`docs/skills/agent_blog_writing.md`](./skills/agent_blog_writing.md)。
 
 ---
@@ -17,7 +17,7 @@
 
 ---
 
-## 二、MCP 协议、发现与运行时边界（12 篇）
+## 二、MCP 协议、发现与运行时边界（13 篇）
 
 | 文章 | 踩坑症状 | 一句话核心铁律 |
 | :--- | :--- | :--- |
@@ -33,6 +33,7 @@
 | [list_changed 回调死锁](../posts/mcp_list_changed_reload_blocks_receive_loop.md) | 通知 handler 里 `await list_tools` 把在途调用卡死 | 通知 handler 只调度后台刷新，不在 receive 回调里同步等，下一 turn 前再汇合 |
 | [Streamable HTTP 404 卡死](../posts/mcp_streamable_http_404_session_stuck.md) | 服务端重启后客户端死扛旧 session id 一直 404 | 带会话 404 触发无 session id 重初始化，但工具调用须按安全性有界重放 |
 | [202 Accepted 丢回答](../posts/mcp_input_required_replaces_server_request.md) | 新版规范下 server 发独立请求被 202 丢弃挂死 | 改用 `InputRequiredResult` 返回，并拒绝缺 `resultType` 的跨版本结果 |
+| [Header 错选协议代际](../posts/mcp_protocol_version_header_selects_era.md) | body 已是 2026 envelope，header 为旧代际或缺失时被送进 legacy 回 200 或 `-32601` | 代际由 **body envelope** 决定，header 只做交叉校验；不一致或 2026 缺头必须回 400 / `-32020`，绝不降级成 200 |
 
 ---
 
