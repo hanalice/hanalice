@@ -60,9 +60,11 @@
 
 ## 3. 文章结构模板 (Structure)
 
-**默认六段，以后所有新博文按此写**（可按坑微调小节名，但不得缺「现象 / 根因 / 机制解法 / 同一案例错对 / 清单 / 小结+参考」）：
+**默认「顶部问题卡 + 六段深度正文」，以后所有新博文按此写**（方案 A：先完成完整六段深度研究，再反推压缩出顶部问题卡；长文**保留且不折叠**，不得缺「30 秒速览 / 现象 / 根因 / 机制解法 / 同一案例错对 / 清单 / 小结+参考」）：
 
 ```text
+0. 30 秒速览（问题卡）
+   — 先厚研、再薄出；按独立问题拆成 1～N 张独立小卡（单卡 200～300 字、固定 4 格）
 1. 问题现象 (Problem Symptoms)
    — 先罗列 2～3 个短案例 A/B/C；每个「看起来合理」却失败
 2. 根因分析 (Root Cause Analysis)
@@ -77,7 +79,21 @@
 参考 (References) — 可追溯官方文档与站内互链
 ```
 
-**结构标杆：** 对照 `posts/durable_agent_execution.md` 第 1–6 节与参考，不要再以 MCP 篇当结构模板（MCP / 幂等篇只作语气与深度参考）。
+**结构标杆：** 对照 `posts/durable_agent_execution.md` 第 1–6 节与参考，顶部问题卡对照 `posts/mcp_progress_same_chunk_unknown_token.md` 第 0 节（MCP / 幂等篇只作语气与深度参考）。
+
+### 3.0 30 秒速览（问题卡）硬规则
+
+- **先深研、再压缩（方案 A）**：必须先写完完整六段深度长文，再提炼问题卡；禁止跳过深研直接写短卡，防止退化成浅层八股。
+- **单卡一问，200～300 字**：每张卡片只绑定 **1 个明确问题**，总字数严格控制在 **200～300 汉字**。如果一篇长文拆出了多个独立的坑/根因，必须拆成**多张独立小卡**（`### 卡片 1：…`、`### 卡片 2：…`），禁止把多个问题硬塞进一张卡。
+- **固定 4 格模板**（缺任一格不得进 `in_review`）：
+  ```markdown
+  ### 卡片 1：<一句话点明独立问题>
+  - **撞坑场景**：…（1 句，何时遇到）
+  - **反直觉根因**：…（1 句，为何常规直觉会错）
+  - **结构性铁律**：…（1 句，可落地的硬防线）
+  - **是否值得深读**：…（1 句，明确什么场景看原文第 X 节，否则记住铁律即可）
+  ```
+- **正文不折叠**：禁止用 `<details>` 折叠长文正文（`scripts/sync.py` 的 Python-Markdown 未开 `md_in_html`，折叠会破坏标题、表格、代码块、Mermaid 与侧边栏目录）。群推送与速查表以卡片为轻入口，附原文链接跳转深读。
 
 ### 3.1 第 4 节硬规则（连续性）
 
@@ -129,11 +145,11 @@ description: 一两句说清失败面 + 结论（约 80～160 字，供卡片摘
 | 角色 | 职责 | 读写 |
 | --- | --- | --- |
 | **选题 Scout** | 调研 Agent 领域新坑；写入/更新 `docs/blog-backlog.md`；只开 backlog-only PR | 读写 backlog；只读 `posts/`。不自合并、不发布、不写 `posts/` |
-| **写稿 Writer** | 取一条已确认的 `ready`；**按本文 §3 六段结构**写 `posts/*.md`（含强制 `description`）；本地成稿。库存不足不是 SKIP 理由 | 读写 posts + backlog 状态 |
-| **审阅 Reviewer** | 按 §7 验收；Approve = ship-ready；不够深则 request changes，不软通过 | 只读 posts；写 backlog 状态与审阅记录 |
-| **协调 Coordinator** | 排期、拉通 Scout→Writer→Reviewer；质检并自动合并通过的 backlog-only PR；**Reviewer Approve 后立即发布**（不等 Alice「批准 push」）；更新 backlog→`published`；核对站点并公告题名 + commit/PR | 编排；合并；不代替三人调研/写稿/审稿 |
+| **写稿 Writer** | 取一条已确认的 `ready`；**按本文 §3「顶部问题卡 + 六段深度正文」**写 `posts/*.md`（含强制 `description`）；本地成稿。库存不足不是 SKIP 理由 | 读写 posts + backlog 状态 |
+| **审阅 Reviewer** | 按 §7 验收；Approve = ship-ready；不够深或问题卡不合格则 request changes，不软通过 | 只读 posts；写 backlog 状态与审阅记录 |
+| **协调 Coordinator** | 排期、拉通 Scout→Writer→Reviewer；质检并自动合并通过的 backlog-only PR；**Reviewer Approve 后立即发布**（不等 Alice「批准 push」）；更新 backlog→`published` 并同步补录 1 行到 `docs/agent_cheatsheet.md`；核对站点并在群里优先贴出 300 字问题卡 + 原文链接与 commit/PR | 编排；合并；不代替三人调研/写稿/审稿 |
 
-**节奏：** 自动写稿日 Mon/Wed/Fri（Asia/Shanghai）；周末留给 Alice **审已推送正文**，她可手工改再提交。Tue/Thu 轻量补库与 §6.1 的 Ready < 3 规则是同一条，不另设更松门槛。  
+**节奏：** 自动写稿日 **Tue/Fri（每周两篇，Asia/Shanghai）**；周末留给 Alice **审已推送正文**，她可手工改再提交。轻量补库与 §6.1 的 Ready < 3 规则是同一条，不另设更松门槛。  
 **群聊：** 频道 `Blog Pipeline` = Scout + Writer + Reviewer + Coordinator。
 
 ### 6.1 库存与开写
@@ -173,7 +189,8 @@ Coordinator 合并前逐项质检。任一项失败：先修复、再审，通�
 
 - [ ] 踩坑/排查/对照，非概念贴  
 - [ ] 架构师经验之谈 + 具体失败案例  
-- [ ] **结构齐全**：现象 → 根因 → 机制/解法要点 → 同一案例错对 → 发版清单 → 小结 + 参考  
+- [ ] **问题卡合规**：顶部含 `## 0. 30 秒速览（问题卡）`；单卡一问、每张 200～300 字、4 格齐全（撞坑场景 / 反直觉根因 / 结构性铁律 / 是否值得深读）；多坑已拆多卡；长文正文未折叠  
+- [ ] **结构齐全**：30 秒速览 → 现象 → 根因 → 机制/解法要点 → 同一案例错对 → 发版清单 → 小结 + 参考  
 - [ ] **案例连续**：第 4 节同一业务线；先错后对；修复点回扣第 3 节解法  
 - [ ] frontmatter 齐全：`title` / `date` / `tags` / **`description`**；路径在 `posts/`  
 - [ ] `description` 含失败面 + 结论（非口号、非复述标题）  
@@ -181,7 +198,7 @@ Coordinator 合并前逐项质检。任一项失败：先修复、再审，通�
 - [ ] 至少 1 条系列/相关已发文互链  
 - [ ] 含可勾选发版清单（对准可注入失败点）  
 - [ ] 规范专名；引用可追溯  
-- [ ] 对应 backlog 条目已从 `ready` 推进  
+- [ ] 对应 backlog 条目已从 `ready` 推进，且已同步补录 1 行至 `docs/agent_cheatsheet.md`  
 - [ ] Approve = ship-ready；通过后 Coordinator 立即以普通 merge commit 发布，并核对 blog-sync / Pages / 站点后公告  
 
 ---

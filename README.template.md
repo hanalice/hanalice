@@ -9,6 +9,8 @@
 
 </div>
 
+> ⚡ **3 分钟速查**：[Agent / MCP / Host 工程踩坑速查表（一句话铁律）](./docs/agent_cheatsheet.md)
+
 ---
 
 ## ✍️ Latest Stream

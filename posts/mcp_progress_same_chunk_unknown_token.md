@@ -5,6 +5,24 @@ tags: Agent, MCP, Progress, Stdio, Runtime
 description: 同 chunk 内 progress 被排到 result 后 → unknown token；Host 可能 STDIO connection dropped 并截断在途调用。wire≠派发顺序；终端 progress 不做完成闸门。Agent Runtime Failure Handling 系列第 3 篇。
 ---
 
+## 0. 30 秒速览（问题卡）
+
+### 卡片 1：同包 progress 被重排到 result 后，报 `unknown token` 且丢终端进度
+
+- **撞坑场景**：Server 先发 `progress`、紧接发 `tools/call` 结果，同一次 stdio `read` 收到两者，客户端却报 `unknown token` 并丢最后一帧。
+- **反直觉根因**：不是 server 迟到，而是客户端把 `_onresponse` 同步执行（当场删 handler），却把 `_onnotification` 推到 microtask 延后跑。
+- **结构性铁律**：同 tick 先派发排队 progress 再删 handler；完成只认 `result`，绝不以 `progress === total` 触发重试。
+- **是否值得深读**：写 MCP Client/SDK 或遇到进度卡死/误重试时看 §1A、§3.1、§4.1；否则记住铁律即可。
+
+### 卡片 2：Host 把「未知 progress token」当断连，误拆 stdio 并截断在途调用
+
+- **撞坑场景**：日志出现 `unknown token` 后，Host（如 Claude Code）紧接着报 `STDIO connection dropped`，同连接并发调用被截断。
+- **反直觉根因**：Progress 在规范里只是旁路建议，但 Host 把协议噪声升级成传输致命错误，在工具已成功的路径上制造假断连。
+- **结构性铁律**：未知或刚完成 token 的迟到 progress 只记 debug/静默丢弃（用有界 FIFO 区分真未知），绝不拆 transport。
+- **是否值得深读**：维护 MCP Host 或排查过「工具成功却报 stdio 断连」时看 §1B/C、§3.2–§3.3、§4.2；否则记住铁律即可。
+
+---
+
 ## 1. 问题现象 (Problem Symptoms)
 
 结论先行：**Server 在 wire 上先写了 `notifications/progress`、后写 `tools/call` 结果，客户端仍可能报 `Received a progress notification for an unknown token`。** 根因不是 server「迟到」，而是客户端自己把同一次 transport 读里的通知排到响应之后：`_onresponse` 同步删掉 `_progressHandlers`，`_onnotification` 把 progress 推到 microtask 才跑。Host（如 Claude Code）再把这条协议错误当成 stdio 故障，打出 `STDIO connection dropped` / `Closing transport`，同连接上其它在途调用被截断。真正要修的是**进度 handler 的生命周期与 Host 对未知 token 的过激反应**，不是「进度发少一点」或「再加几毫秒 sleep」。
