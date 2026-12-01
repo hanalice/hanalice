@@ -37,7 +37,7 @@ body 已经带上 `2026-07-28` 的 envelope，代际其实写在请求体里。P
 
 ### B. 同一分流把 `server/discover` 说成方法不存在
 
-同一 issue 里 [andrewegas 在 2026-11-17 的评论](https://github.com/modelcontextprotocol/python-sdk/issues/3863#issuecomment-6961087849)（未被 minimized）称：在 FastMCP 4.1.7、`http_app(stateless_http=True)`、mcp 2.3.0 上，header 为 `2025-11-25`、body 已是 2026 envelope 时，`server/discover` 回 HTTP 200，body 是 `{"error":{"code":-32601,"message":"Method not found","data":"server/discover"}}`。FastMCP 版本与这条 `-32601` 是评论者陈述，本轮未重跑。源码能解释的是：handshake 代际的 header 不会进入 modern 入口，legacy 路径上没有 `server/discover` 这种现代方法。
+同一 issue 里 [andrevegas 在 2026-11-17 的评论](https://github.com/modelcontextprotocol/python-sdk/issues/3863#issuecomment-6961087849)（未被 minimized）称：在 FastMCP 4.1.7、`http_app(stateless_http=True)`、mcp 2.3.0 上，header 为 `2025-11-25`、body 已是 2026 envelope 时，`server/discover` 回 HTTP 200，body 是 `{"error":{"code":-32601,"message":"Method not found","data":"server/discover"}}`。FastMCP 版本与这条 `-32601` 是评论者陈述，本轮未重跑。源码能解释的是：handshake 代际的 header 不会进入 modern 入口，legacy 路径上没有 `server/discover` 这种现代方法。
 
 这不像「方法没实现」或「客户端还停在旧协议」，也不该再把版本降一档。先分错代际，才会把发现请求伪装成方法不存在。
 
@@ -53,7 +53,7 @@ Python 在跑这项交叉校验之前，就已经用 header 做了代际分流�
 
 同一仓库的 [`classify_inbound_request`](https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/src/mcp/shared/inbound.py) 在拿到 headers 时，header 缺失或与 envelope 不相等，就返回 `HEADER_MISMATCH`（[`jsonrpc.py` 中为 `-32020`](https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/src/mcp-types/mcp_types/jsonrpc.py)），消息原文是 `mcp-protocol-version header does not match the request envelope's protocol version`，`ERROR_CODE_HTTP_STATUS` 把它映射为 HTTP 400。但这条梯子只有先被送进 modern 入口才会跑。header 是 `2025-11-25` 或缺失时，请求根本不会走到这里。
 
-同一份 JSON 在 stdio 上的路径不同。[`serve_dual_era_loop`](https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/src/mcp/server/runner.py) 用 `_has_modern_envelope` 看 body 的 `_meta` 是否带有保留键 `io.modelcontextprotocol/protocolVersion`（光有 `_meta`、只有 `progressToken` 不算），并且 opening 方法不是 `initialize`，山开 modern 连接。它不看 HTTP header。所以同一份 2026 envelope，在 stdio 上会开 modern，在这份 HTTP 入口上会开 legacy。
+同一份 JSON 在 stdio 上的路径不同。[`serve_dual_era_loop`](https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/src/mcp/server/runner.py) 用 `_has_modern_envelope` 看 body 的 `_meta` 是否带有保留键 `io.modelcontextprotocol/protocolVersion`（光有 `_meta`、只有 `progressToken` 不算），并且 opening 方法不是 `initialize`，就开 modern 连接。它不看 HTTP header。所以同一份 2026 envelope，在 stdio 上会开 modern，在这份 HTTP 入口上会开 legacy。
 
 TypeScript 侧已经按 body 定代际。本轮核到的 typescript-sdk main 仍是 `5ee54ee3`。[`createMcpHandler`](https://github.com/modelcontextprotocol/typescript-sdk/blob/5ee54ee30ddc00a914a3d981880f87fdce0e6246/packages/server/src/server/createMcpHandler.ts) 调用 `classifyInboundRequest`，再按 `modern` / `legacy` / `reject` 分发。[`inboundClassification.ts`](https://github.com/modelcontextprotocol/typescript-sdk/blob/5ee54ee30ddc00a914a3d981880f87fdce0e6246/packages/core-internal/src/shared/inboundClassification.ts) 的注释写明这是 body-primary 的代际谓词，交叉校验「never upgrades or downgrades a body-derived classification」；缺 header 的存在性检查放在后续的 `validateStandardRequestHeaders`，原文是 “a proxy stripping the header must not change the era”。header 与 envelope 不一致时，走 `header-body-version-mismatch`，消息模板是 `the body envelope names protocol version ${claimedVersion} but the MCP-Protocol-Version header names ${headerVersion}`。缺 header 被拒绝，但代际不会被改写成 legacy。
 
@@ -208,7 +208,7 @@ print("extract-and-run ok")
 
 ## 6. 小结：200 的旧形状目录，不是 2026 已经生效
 
-header 和 body 各写一个版本时，该听的是 body 里的 envelope。Python Streamable HTTP 若只在入口看 `MCP-Protocol-Version`，山会把已经声明 `2026-07-28` 的请求送进 legacy，以 200 回旧形状，或把 `server/discover` 说成方法不存在。正确的切法是先按 envelope 定代际，再用已经写好的梯子做交叉校验：不一致就 `400` / `-32020`，不要发布一份旧目录。这不是 list 分页，也不是已经进入 2026 之后的 `InputRequiredResult` 判别符问题——请求还没走进那个代际。
+header 和 body 各写一个版本时，该听的是 body 里的 envelope。Python Streamable HTTP 若只在入口看 `MCP-Protocol-Version`，就会把已经声明 `2026-07-28` 的请求送进 legacy，以 200 回旧形状，或把 `server/discover` 说成方法不存在。正确的切法是先按 envelope 定代际，再用已经写好的梯子做交叉校验：不一致就 `400` / `-32020`，不要发布一份旧目录。这不是 list 分页，也不是已经进入 2026 之后的 `InputRequiredResult` 判别符问题——请求还没走进那个代际。
 
 ### 参考
 
