@@ -4,7 +4,7 @@ Total: 1 posts
 
 ---
 
-- [2026-11-20] [第一次 list 成功 ≠ 目录完整：nextCursor 没跟完，后页工具从未注册](../posts/mcp_list_pagination_cursor_not_drained.md)
+- [2026-11-20] [工具列表只拉了第一页就当完整，后面的工具从没注册上](../posts/mcp_list_pagination_cursor_not_drained.md)
 
 ---
 [← Back to Home](../README.md)
