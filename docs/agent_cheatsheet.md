@@ -28,7 +28,7 @@
 | [一个服务连了两个客户端](../posts/mcp_server_instance_reuse_cross_client_leak.md) | 多个客户端共用同一个服务实例，回复和通知发错人 | 强制**每个连接一个独立实例**，发现被第二个连接复用就立刻失败 |
 | [回复发错了请求](../posts/mcp_request_stream_id_key_collision.md) | 数字和字符串编号被当成同一个，回复发到了别的请求上 | 编号必须保留原本类型、内外部分开、拒绝重复注册，并按所属连接清理 |
 | [取消未透传](../posts/mcp_cancellation_not_propagated.md) | 客户端超时了，服务端工具还在跑，迟到取消还断连 | 放弃即发 `notifications/cancelled`，收到取消后不再回包，保证单一终态 |
-| [工具报错却只看到 -32602](../posts/mcp_output_schema_validation_swallows_tool_errors.md) | 工具已经报错，模型却只看到协议错误 `-32602` | 先看这是不是失败结果，**失败分支不要拿成功结构去做校验**，把能改错的信息留住 |
+| [工具报错被当成格式错误吞掉](../posts/mcp_output_schema_validation_swallows_tool_errors.md) | 工具报错被当成格式错误吞掉，模型拿不到真正的失败原因 | 先看这是不是失败结果，**失败分支不要拿成功结构去做校验**，把能改错的信息留住 |
 | [进度和结果同包被当成断连](../posts/mcp_progress_same_chunk_unknown_token.md) | 进度和结果挤在同一个包里，客户端把不认识的进度当成断连 | 包里的先后不等于处理顺序；不要用进度通知当完成信号，不认识的进度只记日志，不要断开连接 |
 | [列表一更新就卡死](../posts/mcp_list_changed_reload_blocks_receive_loop.md) | 一收到列表变更通知就当场再拉列表，正在进行的调用被卡死 | 通知处理只安排后台刷新，不在收包回调里干等；下一轮开始前再对齐 |
 | [Streamable HTTP 404 卡死](../posts/mcp_streamable_http_404_session_stuck.md) | 服务端重启后客户端死扛旧 session id 一直 404 | 带会话 404 触发无 session id 重初始化，但工具调用须按安全性有界重放 |

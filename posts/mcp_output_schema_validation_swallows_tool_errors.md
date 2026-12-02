@@ -1,5 +1,5 @@
 ---
-title: 工具报了错，模型却只看到协议错误 -32602
+title: 工具报错被当成格式错误吞掉，模型拿不到真正的失败原因
 date: 2026-10-28
 tags: Agent, MCP, Tool-Result, OutputSchema, Error-Semantics
 description: 工具已返回 isError:true，SDK 仍用成功 outputSchema 校验（或代际错配/服务端替换文案）→ 错误被吞成 -32602，模型丢掉纠错输入。结果类型门控+降级为可见 tool error；Tool-Result Fidelity 系列第 2 篇。
