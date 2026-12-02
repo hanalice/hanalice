@@ -1,8 +1,8 @@
 ---
-title: "MCP 请求头写错或漏传版本号，服务端静默降级还回 200"
+title: MCP 请求头写错或漏传版本号，服务端静默降级还回 200
 date: 2026-11-30
 tags: Agent, MCP, Protocol, Streamable-HTTP, Protocol-Version
-description: "header 为旧代际或缺失时，Python HTTP 把已带 2026 envelope 的请求送进 legacy 并回 200。代际应由 body 决定，header 只做交叉校验，不一致要 400。MCP Protocol Revision Boundaries 系列第 2 篇。"
+description: header 为旧代际或缺失时，Python HTTP 把已带 2026 envelope 的请求送进 legacy 并回 200。代际应由 body 决定，header 只做交叉校验，不一致要 400。MCP Protocol Revision Boundaries 系列第 2 篇。
 ---
 
 ## 0. 30 秒速览（问题卡）

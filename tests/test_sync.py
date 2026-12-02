@@ -55,6 +55,34 @@ class TestParsePost(unittest.TestCase):
             result = sync.parse_post(p)
             self.assertEqual(result['title'], 'Hello: World')
 
+    def test_strips_matching_outer_quotes(self):
+        with tempfile.TemporaryDirectory() as d:
+            text = (
+                '---\n'
+                'title: "Say \\"hello\\""\n'
+                "description: 'a quoted note'\n"
+                'date: 2026-01-01\n'
+                '---\n'
+                'Body'
+            )
+            result = sync.parse_post(self._post(text, d))
+            self.assertEqual(result['title'], 'Say "hello"')
+            self.assertEqual(result['description'], 'a quoted note')
+
+    def test_keeps_one_sided_and_internal_quotes(self):
+        with tempfile.TemporaryDirectory() as d:
+            text = (
+                '---\n'
+                'title: Hello "world"\n'
+                'description: "only open\n'
+                'date: 2026-01-01\n'
+                '---\n'
+                'Body'
+            )
+            result = sync.parse_post(self._post(text, d))
+            self.assertEqual(result['title'], 'Hello "world"')
+            self.assertEqual(result['description'], '"only open')
+
 
 # ── Bug 2: re.sub replacement vulnerable to regex metacharacters ─────────────
 

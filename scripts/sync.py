@@ -46,7 +46,13 @@ def parse_post(file_path):
         for line in lines[1:end]:
             if ':' in line:
                 key, val = line.split(':', 1)
-                meta[key.strip().lower()] = val.strip()
+                val = val.strip()
+                if len(val) >= 2 and val[0] == val[-1] and val[0] in ('"', "'"):
+                    quote = val[0]
+                    val = val[1:-1]
+                    if quote == '"':
+                        val = val.replace('\\"', '"')
+                meta[key.strip().lower()] = val
         body = '\n'.join(lines[end + 1 :])
 
     if 'title' not in meta:
