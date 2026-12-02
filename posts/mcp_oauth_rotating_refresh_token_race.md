@@ -1,5 +1,5 @@
 ---
-title: 两个 401 同时刷新：旋转 refresh token 的并发重用会让授权失效
+title: 两个请求同时刷新登录，旧令牌被重复使用，整次授权作废
 date: 2026-11-25
 tags: Agent, MCP, OAuth, Refresh-Token, Concurrency
 description: 多个请求同时收到 401，各自提交同一个旋转 refresh token，第二笔可能触发重放检测，连第一笔的新凭证也失效。刷新须按凭证记录单飞，重读新版本，持久化后才放行；invalid_grant 与结果不明不能继续重发旧令牌。MCP Auth Token Lifecycle 系列第 1 篇。

@@ -1,5 +1,5 @@
 ---
-title: 第一次 list 成功 ≠ 目录完整：nextCursor 没跟完，后页工具从未注册
+title: 工具列表只拉了第一页就当完整，后面的工具从没注册上
 date: 2026-11-20
 tags: Agent, MCP, Host, Discovery, Pagination
 description: 服务端已经给出 nextCursor，Host / SDK 却只拿第一页，或把合法的重复不透明 cursor 当成结束并删掉续页标记，目录看起来完整，后页工具从未注册。结束条件只能是响应省略 nextCursor；空字符串要继续走，硬上限必须 fail-loud，续页失败不得发布半份目录。MCP Host Discovery 系列第 2 篇。

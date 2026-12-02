@@ -1,5 +1,5 @@
 ---
-title: 一个 429 打出成倍的上游请求：Agent 重试叠在 SDK 自动重试上，调用链没有唯一 retry owner
+title: 一个 429 打出成倍的上游请求：Agent 自己重试，SDK 又自动重试
 date: 2026-10-14
 tags: Agent, Host, Retry, Rate-Limiting, Reliability
 description: Agent 外层 loop 按 Retry-After 重试，provider SDK 又按默认 max_retries 静默重试，一次 429 被放大成两层次数之积，终态错误也被重发。修法：每条调用链只留一个 retry owner，在 owner 处分 WAIT / CAP / STOP，共享预算并监控放大比。

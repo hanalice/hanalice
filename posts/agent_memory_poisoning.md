@@ -1,5 +1,5 @@
 ---
-title: Agent 记得太久：Session Summarization 把间接注入写成跨会话「系统指令」
+title: 不该记住的话进了长期记忆，隔天新会话也被悄悄改了行为
 date: 2026-09-21
 tags: Agent, Memory, Prompt-Injection, ASI06, Security-Architecture
 description: 当天对话正常，隔天新 session 才静默改行为——常被误判成又一次 prompt injection。根因是 untrusted tool/document 经 summarizer 写入 LTM，再以 system/orchestration 特权跨会话复活。写时门控、信任不自抬、memory 不得进 system 槽。

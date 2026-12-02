@@ -1,5 +1,5 @@
 ---
-title: 长跑 Agent 挂了：Checkpoint 不等于 Durable Execution
+title: 长跑 Agent 宕机能续上，但审批丢了，副作用还做了两次
 date: 2026-09-18
 tags: Agent, LangGraph, Durable-Execution, HITL, Checkpoint
 description: 有 Postgres checkpointer、能 resume，不等于扛得住杀进程。HITL 若在内存里等，宕机就丢门控；resume 从含 interrupt 的节点开头重跑，会双发邮件、双扣款。拆清图快照、事件历史回放与工具幂等键三层，对照 Signal 零算力等待。

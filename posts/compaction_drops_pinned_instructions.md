@@ -1,5 +1,5 @@
 ---
-title: Compaction 之后 Agent 忘了「先给我看计划」：被摘要掉的不是历史，是约束
+title: 对话被压缩摘要后，Agent 忘了「先给我看计划」
 date: 2026-10-16
 tags: Agent, Host, Context-Compaction, Instruction-Persistence, Session-State
 description: 长会话触发 compaction 后，项目规则、「先审再实现」这类条件指令和已完成的步骤被摘要当成叙事改写，Agent 按压平后的理解行动。约束、门控状态、执行账本要分三种方式保留：规则原文重注入一次，门控交给状态机，账本由 harness 写。系列第 2 篇，承接 [配对结构篇](posts/orphan_tool_call_session_wedge.md)。

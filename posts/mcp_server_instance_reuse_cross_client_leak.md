@@ -1,5 +1,5 @@
 ---
-title: MCP Server 实例复用：一个 McpServer 连两个客户端，响应、elicitation 与通知各按自己的条件发错地方
+title: 一个 MCP 服务连了两个客户端，回复和通知发错了人
 date: 2026-10-22
 tags: Agent, MCP, Server-Runtime, Transport, Multi-Tenant
 description: 多个客户端共用一个 McpServer 或无状态 transport 时，后连者覆盖 _transport：最终响应错投、发起方超时；id 碰撞时 progress、elicitation 静默串给别人；主动通知总发给最后连接者。修法是每连接一个实例加 fail-fast 守卫。MCP Server Runtime Boundaries 系列第 1 篇。

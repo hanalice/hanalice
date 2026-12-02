@@ -1,5 +1,5 @@
 ---
-title: list_changed 一来就卡死：通知 handler 里 await list_tools，成功结果变成 "Error: Function failed."
+title: 工具列表一更新就卡死，本来成功的调用被报成失败
 date: 2026-11-06
 tags: Agent, MCP, Host, Runtime, list_changed
 description: Host 在 receive 回调里 await list_tools，在途 call_tool 死锁，模型只看到 "Error: Function failed."。handler 只调度后台刷新，下一 turn 前再汇合。Agent Runtime Failure Handling 系列第 4 篇。

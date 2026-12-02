@@ -1,5 +1,5 @@
 ---
-title: MCP Consent Binding：Consent 绿了，IdP callback 没绑到同意过的浏览器（Confused Deputy）
+title: 用户点了同意，登录令牌却发到了别人的客户端
 date: 2026-09-23
 tags: Agent, MCP, OAuth, Confused-Deputy, Security-Architecture
 description: Consent 屏绿灯不等于「完成 IdP callback 的就是刚点过同意的那台浏览器」。OAuth Proxy 只验 state+code、不绑浏览器会话时，会变成 CWE-441 confused deputy：受害者 token 落到攻击者 client。修法是 consent↔callback 绑定（signed MCP_CONSENT_BINDING / per-client consent registry），不是再加 OAuth 或怪 IdP 跳过 consent。
