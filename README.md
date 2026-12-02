@@ -16,16 +16,16 @@
 ## ✍️ Latest Stream
 
 <!-- BLOG-POST-LIST:START -->
-- [2026-11-30] ["`MCP-Protocol-Version` 把 2026 请求判成旧代际：header 和 body 各写一个版本，HTTP 只看了 header"](./posts/mcp_protocol_version_header_selects_era.md)
-- [2026-11-27] [202 Accepted 把回答丢掉了：2026-07-28 起 server 不能再发独立 JSON-RPC 请求](./posts/mcp_input_required_replaces_server_request.md)
-- [2026-11-25] [两个 401 同时刷新：旋转 refresh token 的并发重用会让授权失效](./posts/mcp_oauth_rotating_refresh_token_race.md)
-- [2026-11-20] [第一次 list 成功 ≠ 目录完整：nextCursor 没跟完，后页工具从未注册](./posts/mcp_list_pagination_cursor_not_drained.md)
-- [2026-11-18] [MCP 响应流错投：str(id) 合并了整数、字符串与 GET 哨兵](./posts/mcp_request_stream_id_key_collision.md)
+- [2026-11-30] ["MCP 请求头写错或漏传版本号，服务端静默降级还回 200"](./posts/mcp_protocol_version_header_selects_era.md)
+- [2026-11-27] [服务端回了 202，回答被丢掉，调用一直挂着](./posts/mcp_input_required_replaces_server_request.md)
+- [2026-11-25] [两个请求同时刷新登录，旧令牌被重复使用，整次授权作废](./posts/mcp_oauth_rotating_refresh_token_race.md)
+- [2026-11-20] [工具列表只拉了第一页就当完整，后面的工具从没注册上](./posts/mcp_list_pagination_cursor_not_drained.md)
+- [2026-11-18] [MCP 回复发错了请求：数字和字符串编号被当成同一个](./posts/mcp_request_stream_id_key_collision.md)
 - [2026-11-09] [服务端重启后一直 404：Streamable HTTP 会话失效，重试却还带着旧 session id](./posts/mcp_streamable_http_404_session_stuck.md)
-- [2026-11-06] [list_changed 一来就卡死：通知 handler 里 await list_tools，成功结果变成 "Error: Function failed."](./posts/mcp_list_changed_reload_blocks_receive_loop.md)
-- [2026-11-02] [上次点过同意，这次没问就执行了：审批记录只绑 call_id，不绑 run](./posts/tool_approval_cross_run_transfer.md)
-- [2026-10-30] [进度通知和结果同一包到了：客户端先删 handler，再把「未知 token」当成断连](./posts/mcp_progress_same_chunk_unknown_token.md)
-- [2026-10-28] [工具报了错，模型却只看到 -32602：MCP outputSchema 校验把 tool error 吞成协议错误](./posts/mcp_output_schema_validation_swallows_tool_errors.md)
+- [2026-11-06] [工具列表一更新就卡死，本来成功的调用被报成失败](./posts/mcp_list_changed_reload_blocks_receive_loop.md)
+- [2026-11-02] [上次点过同意，这次没问就执行了：审批没绑到这一轮](./posts/tool_approval_cross_run_transfer.md)
+- [2026-10-30] [进度和结果挤在同一个包里，客户端误当成断连](./posts/mcp_progress_same_chunk_unknown_token.md)
+- [2026-10-28] [工具报错被当成格式错误吞掉，模型拿不到真正的失败原因](./posts/mcp_output_schema_validation_swallows_tool_errors.md)
 <!-- BLOG-POST-LIST:END -->
 
 ---
@@ -40,4 +40,4 @@
   <a href="./posts">All Posts →</a>
 </p>
 
-<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-01 17:19:31 -->
+<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-02 10:02:20 -->
