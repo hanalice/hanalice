@@ -1,5 +1,5 @@
 ---
-title: MCP 响应流错投：str(id) 合并了整数、字符串与 GET 哨兵
+title: MCP 回复发错了请求：数字和字符串编号被当成同一个
 date: 2026-11-18
 tags: Agent, MCP, Server-Runtime, Streamable-HTTP, JSON-RPC
 description: 同一会话里的请求可能都合法，却因 str(id) 把整数与字符串合并而收到别人的响应；内部 GET 哨兵还会被外部 id 覆盖。修复要同时保留类型、隔离命名空间、拒绝重复注册，并按所有者清理；流键修复不等于取消表修复。MCP Server Runtime Boundaries 系列第 2 篇。

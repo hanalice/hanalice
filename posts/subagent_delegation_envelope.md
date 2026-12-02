@@ -1,5 +1,5 @@
 ---
-title: 子代理一派生，父会话的权限没跟过去：Delegation Envelope 不是「继承」两个字
+title: 父会话只读，派出去的子代理却能改文件
 date: 2026-10-09
 tags: Agent, Host, Subagent, Permission, Security
 description: 父会话在 Plan 只读，经 task 派出的子代理照样写文件；改成父 deny 全下传，受限 controller 又委派不动；孙会话还丢了深度和子代理数上限。根因是委派时的权限代数没建模：envelope 随 spawn 落盘，子会话取 declared ∩ 父天花板，父的自限不下传。

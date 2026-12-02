@@ -1,5 +1,5 @@
 ---
-title: 一次中断，整个会话永久 400：tool_use / tool_result 配对不变量要在写入侧闭合
+title: 一次中断，整个会话永远 400：工具调用和结果没有配成对
 date: 2026-10-12
 tags: Agent, Host, Tool-Calling, Conversation-State, Reliability
 description: 用户关 tab、语音插话、并行结果漏写或 compaction 切错位置，持久化历史里就留下没有结果的 tool_use 或没有前驱的 tool_result，之后每次请求都是确定性 400，重试无效。配对必须在写入侧闭合：失败点补结果、发送前双向校验、切点对齐，合成结果还要分清「没执行」和「结果未知」。

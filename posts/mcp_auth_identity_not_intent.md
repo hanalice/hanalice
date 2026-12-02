@@ -1,5 +1,5 @@
 ---
-title: MCP Auth：Identity ≠ Audience——OAuth 绿了，token 没绑到这台 MCP
+title: OAuth 登录成功了，令牌却没绑到这台 MCP，换个服务也能用
 date: 2026-09-22
 tags: Agent, MCP, OAuth, RFC8707, Security-Architecture
 description: Consent / OAuth 绿灯不等于 token 绑到了这台 MCP。缺 resource→aud 绑定或校验被跳过时，同 AS 的跨 MCP / 跨应用 / 跨部署重放就会成立。修法是 RFC 8707 受众绑定 + 拒错资源 + MUST NOT passthrough，而不是再加一层 OAuth 或收紧 scope。

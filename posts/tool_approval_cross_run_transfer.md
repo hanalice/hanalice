@@ -1,5 +1,5 @@
 ---
-title: 上次点过同意，这次没问就执行了：审批记录只绑 call_id，不绑 run
+title: 上次点过同意，这次没问就执行了：审批没绑到这一轮
 date: 2026-11-02
 tags: Agent, Host, HITL, RunState, Session-State, Tool-Approval
 description: RunState 审批按 (agent, call_id, args) 无 run 谱系；Run1 的 ToolApprovalItem 喂进 Run2 approve() 可无新决策再执行。审批须绑 run，非 call_id 通行证。Session-State Integrity 系列第 5 篇。

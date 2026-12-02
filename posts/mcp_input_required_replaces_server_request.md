@@ -1,5 +1,5 @@
 ---
-title: 202 Accepted 把回答丢掉了：2026-07-28 起 server 不能再发独立 JSON-RPC 请求
+title: 服务端回了 202，回答被丢掉，调用一直挂着
 date: 2026-11-27
 tags: Agent, MCP, Protocol, InputRequired, Streamable-HTTP
 description: 2026-07-28 起独立 server request 已无返回路径。旧 rmcp 对无状态 response 回 202 后丢掉，调用挂死。应返回 InputRequiredResult，并拒绝本版缺 resultType 的结果。MCP Protocol Revision Boundaries 系列第 1 篇。

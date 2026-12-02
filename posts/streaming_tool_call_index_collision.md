@@ -1,5 +1,5 @@
 ---
-title: 流式 tool call 的身份键坍缩：并行调用被拼成一个坏 call，在进历史之前就已经坏了
+title: 并行的流式工具调用被拼成一条坏记录，进历史之前就已经坏了
 date: 2026-10-19
 tags: Agent, Streaming, Tool-Call, Session-State, Host
 description: 流式组装 tool_call 时，index 与调用不是一一对应：多个调用共用一个 index 会拼成串接的坏 JSON，同一调用的片段被劈进两个位置会丢掉前缀。坏 call 照常写进历史，下一轮才以 Extra data 暴露。系列第 3 篇，承接 [compaction 篇](posts/compaction_drops_pinned_instructions.md)。

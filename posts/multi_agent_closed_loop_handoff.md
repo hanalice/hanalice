@@ -1,5 +1,5 @@
 ---
-title: 专员互相转交都「成功」：无终止谓词的 Handoff 环
+title: 专员互相转交都显示成功，结果绕成死循环
 date: 2026-09-22
 tags: Agent, Multi-Agent, Handoff, Routing, Reliability
 description: 支持与账务专员每次转交都成功，整段会话却可能在全局成环，直到 token 或账单先触顶。修复不在更聪明的路由提示，而在可判定终止谓词、会话级 handoff ledger、拒绝协议与独立转交预算。

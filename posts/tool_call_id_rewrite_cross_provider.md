@@ -1,5 +1,5 @@
 ---
-title: 换了个模型，会话就 400 了：tool call id 在跨 provider 重放时被改写
+title: 换了个模型，会话就 400：工具调用编号被改写，和结果对不上
 date: 2026-10-26
 tags: Agent, Host, Tool-Calling, Provider-Translation, Session-State
 description: 跨 provider 重放时翻译层改写 tool call id：不改→硬 400；一律改→静默 finish_reason: stop；结构不对称→永久 400。改写须按目的地、确定性、单射且 call/result 同源。Agent Session-State Integrity 系列第 4 篇。
