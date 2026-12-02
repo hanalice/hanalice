@@ -16,7 +16,7 @@
 ## ✍️ Latest Stream
 
 <!-- BLOG-POST-LIST:START -->
-- [2026-11-30] ["MCP 请求头写错或漏传版本号，服务端静默降级还回 200"](./posts/mcp_protocol_version_header_selects_era.md)
+- [2026-11-30] [MCP 请求头写错或漏传版本号，服务端静默降级还回 200](./posts/mcp_protocol_version_header_selects_era.md)
 - [2026-11-27] [服务端回了 202，回答被丢掉，调用一直挂着](./posts/mcp_input_required_replaces_server_request.md)
 - [2026-11-25] [两个请求同时刷新登录，旧令牌被重复使用，整次授权作废](./posts/mcp_oauth_rotating_refresh_token_race.md)
 - [2026-11-20] [工具列表只拉了第一页就当完整，后面的工具从没注册上](./posts/mcp_list_pagination_cursor_not_drained.md)
@@ -40,4 +40,4 @@
   <a href="./posts">All Posts →</a>
 </p>
 
-<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-02 10:02:20 -->
+<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-02 10:22:42 -->
