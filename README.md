@@ -15,7 +15,7 @@
 
 ## 🧩 Selected Projects
 
-- **[Connect Store (`feat/ai-assistant`)](https://github.com/hanalice/connect-store/tree/feat/ai-assistant)** — AI shopping assistant prototype featuring a human-in-the-loop (HITL) approval FSM, HMAC-signed actions & a 3-tier test pyramid (144 unit / 81 BFF / 24 Playwright E2E). `React 19 · TypeScript · Hono · AI SDK · Vitest · Playwright`
+- **[Connect Store (`feat/ai-assistant`)](https://github.com/hanalice/connect-store/tree/feat/ai-assistant)** — AI shopping assistant featuring a human-in-the-loop (HITL) approval FSM, HMAC-signed actions & a 3-tier test pyramid (144 unit / 81 BFF / 24 Playwright E2E). `React 19 · TypeScript · Hono · AI SDK · Vitest · Playwright`
 - **[DevAsk (职问 AI)](https://github.com/hanalice/bagujing)** — AI interview-prep app: question-bank search, streaming AI tutor and mock interviews, behind an HMAC-signed, replay-protected, rate-limited AI gateway. Built with a git-ticket Harness workflow and automated review gates. `Vue 3 · Node.js (Express 5) · LangChain · SQLite`
 
 ---
