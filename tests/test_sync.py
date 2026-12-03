@@ -1,3 +1,4 @@
+import html
 import os
 import sys
 import tempfile
@@ -269,6 +270,42 @@ class TestUpdateReadme(unittest.TestCase):
             with open(out) as f:
                 body = f.read()
             self.assertNotIn('{{LAST_SYNC}}', body)
+
+    def test_template_without_tag_cloud_is_supported(self):
+        with tempfile.TemporaryDirectory() as d:
+            tpl = os.path.join(d, 'README.template.md')
+            out = os.path.join(d, 'README.md')
+            _write(
+                tpl,
+                "{{DAILY_MASCOT}}\n"
+                "<!-- BLOG-POST-LIST:START -->\n<!-- BLOG-POST-LIST:END -->\n"
+                "{{LAST_SYNC}}",
+            )
+            sync.README_TEMPLATE = tpl
+            sync.README_OUTPUT = out
+            sync.update_readme([], {'Agent': 1})
+            with open(out) as f:
+                body = f.read()
+            self.assertNotIn('TAG-CLOUD', body)
+            self.assertNotIn('#Agent', body)
+
+    def test_latest_posts_limited_to_readme_latest_posts(self):
+        with tempfile.TemporaryDirectory() as d:
+            tpl = os.path.join(d, 'README.template.md')
+            out = os.path.join(d, 'README.md')
+            self._minimal_template(tpl)
+            sync.README_TEMPLATE = tpl
+            sync.README_OUTPUT = out
+            posts = [
+                {'date': f'2026-01-{i + 1:02d}', 'title': f'Post {i}', 'path': f'./posts/p{i}.md'}
+                for i in range(sync.README_LATEST_POSTS + 3)
+            ]
+            sync.update_readme(posts, {})
+            with open(out) as f:
+                body = f.read()
+            self.assertEqual(body.count('](./posts/p'), sync.README_LATEST_POSTS)
+            self.assertIn('Post 0', body)
+            self.assertNotIn(f'Post {sync.README_LATEST_POSTS}', body)
 
     def test_view_placeholders_replaced(self):
         with tempfile.TemporaryDirectory() as d:
@@ -691,13 +728,17 @@ class TestMermaidSupport(unittest.TestCase):
 class TestSiteDescription(unittest.TestCase):
 
     def test_site_description_persona(self):
-        self.assertEqual(sync.SITE_DESCRIPTION, 'Apple-Style Minimalist Developer')
+        self.assertEqual(
+            sync.SITE_DESCRIPTION,
+            'Frontend Tech Lead & TPM (12+ yrs, ex-Lenovo) · Field notes on enterprise '
+            'control planes, AI governance & Agent/MCP protocol edges',
+        )
 
     def test_index_page_sub_uses_site_description(self):
         html_out = sync._render_index([], {})
-        self.assertIn('Apple-Style Minimalist Developer', html_out)
-        self.assertIn('class="page-sub"', html_out)
-        self.assertIn('name="description" content="Apple-Style Minimalist Developer"', html_out)
+        escaped = html.escape(sync.SITE_DESCRIPTION)
+        self.assertIn(f'<p class="page-sub">{escaped}</p>', html_out)
+        self.assertIn(f'name="description" content="{escaped}"', html_out)
 
 
 class TestIndexCardDescription(unittest.TestCase):

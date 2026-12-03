@@ -43,13 +43,13 @@
 
 ## 3. 页面结构规范 (Layout)
 主页 README 必须严格遵守“三段式”结构：
-1.  **Header (自我介绍区)：** 极简 Banner + 每日像素小人 + 核心一句话简介。
+1.  **Header (自我介绍区)：** 极简 Banner + 每日像素小人 + 核心一句话简介（写身份与领域，不写视觉风格词）。
 2.  **Middle (能力背书区)：** 
-    *   **核心项目：** 以 Case Study 形式展示 3 个核心项目，支持 YouTube/文章外链。
+    *   **核心项目：** 以 Selected Projects 形式展示核心项目，支持 YouTube/文章外链。
 3.  **Footer (博文流区)：** 
-    *   **Latest Stream：** 自动同步 `/posts` 目录下的博文列表。**使用分页/截断逻辑，主页仅渲染最新 10 篇文章。**
-    *   **归档入口：** 提供一个 `[查看所有文章 (Archive)]` 的链接，方便查阅历史博文。
-    *   **分类导航：** 自动生成的标签（Tags）分类云，方便快速搜索。
+    *   **Latest Stream：** 自动同步 `/posts` 目录下的博文列表。**使用分页/截断逻辑，主页仅渲染最新 `README_LATEST_POSTS` 篇文章（常量定义见 `scripts/sync.py`）。**
+    *   **归档入口：** 页脚链接行提供 All Posts、Tags、Blog Site 与 Agent/MCP 速查表入口，方便查阅历史博文。
+    *   **分类导航：** README 不再内嵌标签云（`TAG-CLOUD` 区块为可选）；`tags/` 目录与静态站 `/tags/` 仍由脚本生成，通过页脚 Tags 入口访问。
     *   **访客统计：** 底部嵌入极简 Visitor Badge。
 
 ---

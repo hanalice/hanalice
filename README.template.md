@@ -3,13 +3,20 @@
 <img src="{{DAILY_MASCOT}}" width="120" alt="Daily Mascot" />
 
 # Hi, I'm Hanalice
-**Apple-Style Minimalist Developer | Minimalist Geek**
+**Frontend Tech Lead & TPM · 12+ yrs in software**
+
+*Now writing field notes on AI integration, governance & Agent / MCP protocol edges — tool calling, sessions & auth.*
 
 <sub>Repo views: {{REPO_VIEWS}} · Site views: {{SITE_VIEWS}}</sub>
 
 </div>
 
-> ⚡ **3 分钟速查**：[Agent / MCP / Host 工程踩坑速查表（一句话铁律）](./docs/agent_cheatsheet.md)
+---
+
+## 🧩 Selected Projects
+
+- **[Connect Store (`feat/ai-assistant`)](https://github.com/hanalice/connect-store/tree/feat/ai-assistant)** — AI shopping assistant prototype featuring a human-in-the-loop (HITL) approval FSM, HMAC-signed actions & a 3-tier test pyramid (144 unit / 81 BFF / 24 Playwright E2E). `React 19 · TypeScript · Hono · AI SDK · Vitest · Playwright`
+- **[DevAsk (职问 AI)](https://github.com/hanalice/bagujing)** — AI interview-prep app: question-bank search, streaming AI tutor and mock interviews, behind an HMAC-signed, replay-protected, rate-limited AI gateway. Built with a git-ticket Harness workflow and automated review gates. `Vue 3 · Node.js (Express 5) · LangChain · SQLite`
 
 ---
 
@@ -18,15 +25,11 @@
 <!-- BLOG-POST-LIST:START -->
 <!-- BLOG-POST-LIST:END -->
 
----
-
-## 🏷 Categories
-
-<!-- TAG-CLOUD:START -->
-<!-- TAG-CLOUD:END -->
-
 <p align="right">
-  <a href="./posts">All Posts →</a>
+  <a href="./docs/agent_cheatsheet.md">Agent/MCP 速查表</a> ·
+  <a href="./posts">All Posts</a> ·
+  <a href="./tags">Tags</a> ·
+  <a href="https://hanalice.github.io/hanalice/">Blog Site →</a>
 </p>
 
 <!-- STATUS: HEALTHY, LAST_SYNC: {{LAST_SYNC}} -->
