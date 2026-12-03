@@ -76,8 +76,8 @@ graph TD
   3. 执行 `python scripts/sync.py`：
      - 解析 `posts/` 下所有博文的 YAML Frontmatter（标题、日期、分类标签）。
      - 从 `assets/mascots/` 中随机抽取一个小人，将其复制为 `daily.png` 或 `daily.gif`。
-     - 生成最新的博文列表（按日期倒序，首页最多展示最新 10 篇）。
-     - 生成分类标签云（Tag Cloud）及对应的 `/tags/*.md` 页面。
+     - 生成最新的博文列表（按日期倒序，首页展示的篇数由 `README_LATEST_POSTS` 决定）。
+     - 生成 `/tags/*.md` 分类页面；若模板中存在 `TAG-CLOUD` 区块则同时注入标签云。
      - 注入构建时间戳 `{{LAST_SYNC}}`。
   4. 将生成的 `README.md`、`tags/*.md` 和 `daily.*` 提交到 `chore/blog-sync`，用 secret `TRAFFIC_PAT` 开 PR 并 squash 合并进 `main`（ruleset 禁止 `GITHUB_TOKEN` 直推默认分支，与流量滚存相同）。
 

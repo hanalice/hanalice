@@ -20,7 +20,9 @@ TRAFFIC_FILE = './data/traffic.json'
 SITE_BASE = 'https://hanalice.github.io/hanalice'
 BASE_PATH = '/hanalice'
 SITE_TITLE = 'hanalice'
-SITE_DESCRIPTION = 'Apple-Style Minimalist Developer'
+SITE_DESCRIPTION = 'Frontend Tech Lead & TPM (12+ yrs, ex-Lenovo) · Field notes on enterprise control planes, AI governance & Agent/MCP protocol edges'
+# README「Latest Stream」区块展示的最新博文数量。
+README_LATEST_POSTS = 5
 # Giscus stores one GitHub Discussion per post under this category.
 GISCUS_REPO = 'hanalice/hanalice'
 GISCUS_REPO_ID = 'R_kgDOSm8Pbg'
@@ -375,7 +377,7 @@ def update_readme(posts, all_tags, daily_mascot=None):
 
     if posts:
         post_list_str = '\n'.join(
-            [f"- [{p['date']}] [{p['title']}]({p['path']})" for p in posts[:10]]
+            [f"- [{p['date']}] [{p['title']}]({p['path']})" for p in posts[:README_LATEST_POSTS]]
         )
     else:
         post_list_str = "*暂时没有发布的博文，请在 /posts 目录下添加 Markdown 文件后自动同步。*"
@@ -387,19 +389,21 @@ def update_readme(posts, all_tags, daily_mascot=None):
         post_list_str,
     )
 
-    if all_tags:
-        tag_cloud_str = ' '.join(
-            [f"[`#{tag}({count})`](./tags/{tag}.md)" for tag, count in sorted(all_tags.items())]
-        )
-    else:
-        tag_cloud_str = "*暂无分类*"
+    # TAG-CLOUD 区块为可选：模板移除该区块时跳过注入（标签页仍由 generate_tag_pages 生成）。
+    if '<!-- TAG-CLOUD:START -->' in readme_content:
+        if all_tags:
+            tag_cloud_str = ' '.join(
+                [f"[`#{tag}({count})`](./tags/{tag}.md)" for tag, count in sorted(all_tags.items())]
+            )
+        else:
+            tag_cloud_str = "*暂无分类*"
 
-    readme_content = _inject_section(
-        readme_content,
-        '<!-- TAG-CLOUD:START -->',
-        '<!-- TAG-CLOUD:END -->',
-        tag_cloud_str,
-    )
+        readme_content = _inject_section(
+            readme_content,
+            '<!-- TAG-CLOUD:START -->',
+            '<!-- TAG-CLOUD:END -->',
+            tag_cloud_str,
+        )
 
     now_str = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     readme_content = readme_content.replace('{{LAST_SYNC}}', now_str)
