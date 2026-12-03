@@ -2,7 +2,7 @@
 
 `scripts/sync.py` exports a minimal static site to `public/` after updating README and tags.
 `public/` is generated locally and in CI; it is **not** committed (see `.gitignore`).
-Deployment uses **GitHub Actions** (`.github/workflows/pages.yml`): the workflow runs `sync.py`, then uploads `public/` as a Pages artifact. Do not use “Deploy from a branch”.
+Deployment uses **GitHub Actions** (`.github/workflows/pages.yml`): a `build` job runs `sync.py` and uploads `public/` as the `github-pages` artifact; a `deploy` job starts only after that upload job finishes. Do not use “Deploy from a branch”. Uploading and deploying in one job races the artifact listing ([actions/deploy-pages#451](https://github.com/actions/deploy-pages/issues/451)).
 
 > GitHub’s branch deploy folder picker only offers `/` (root) and `/docs` — **not** `/public`.
 

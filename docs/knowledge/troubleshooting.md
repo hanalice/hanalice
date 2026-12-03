@@ -34,5 +34,14 @@
 
 ---
 
+## 案例 4：Deploy to GitHub Pages 报找不到 `github-pages` 产物
+
+*   **现象 (Symptom)**：`Upload artifact` 成功，紧接着的 `Deploy to GitHub Pages` 失败。日志是 `Found 0 artifact(s)`，以及 `No artifacts named "github-pages" were found for this workflow run`。同一次提交重跑有时又能过。
+*   **根本原因 (Root Cause)**：`actions/deploy-pages` 一开始就按本次 workflow run 列 artifact。上传和部署在同一个 job 时，产物刚 finalize，列表接口经常还是空的（[actions/deploy-pages#451](https://github.com/actions/deploy-pages/issues/451)）。这不是 `public/` 没生成，也不是 artifact 名字写错。
+*   **解决方案 (Solution)**：`pages.yml` 拆成 `build`（构建并 `upload-pages-artifact`）和 `deploy`（`needs: build` 之后再 `deploy-pages`）。不要对同一次失败 run 点 Re-run：再跑会再上传一个同名 `github-pages`，接下来会变成 `Multiple artifacts named "github-pages"`。
+*   **预防与规范**：Pages 部署保持「上传 job 结束之后再部署」。报错原文里的 “re-run the deployment” 不适用于这个单 job 布局。
+
+---
+
 > **给 AI 的提示 (Note for Antigravity)**: 
 > 任何新的未知故障处理完毕后，请按照上述 `现象、根本原因、解决方案、预防` 的格式，增补到本文件底部。
