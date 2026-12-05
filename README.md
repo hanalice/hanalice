@@ -7,7 +7,7 @@
 
 *Now writing field notes on AI integration, governance & Agent / MCP protocol edges — tool calling, sessions & auth.*
 
-<sub>Repo views: 520 · Site views: 63</sub>
+<sub>Repo views: 578 · Site views: 63</sub>
 
 </div>
 
@@ -37,4 +37,4 @@
   <a href="https://hanalice.github.io/hanalice/">Blog Site →</a>
 </p>
 
-<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-04 01:57:50 -->
+<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-05 08:58:30 -->
