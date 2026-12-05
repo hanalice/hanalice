@@ -627,6 +627,8 @@ class TestNavActiveState(unittest.TestCase):
         ti = sync._render_tags_index({'Git': 1})
         self.assertIn('class="active">Tags</a>', ti)
         self.assertNotIn('class="active">Posts</a>', ti)
+        self.assertIn('<h1 class="page-title page-title--index">Tags</h1>', ti)
+        self.assertIn('<p class="page-sub">Browse posts by category</p>', ti)
         post = {
             'title': 'T',
             'date': '2026-01-01',
@@ -639,6 +641,7 @@ class TestNavActiveState(unittest.TestCase):
         tp = sync._render_tag_page('Git', [post], 1)
         self.assertIn('class="active">Tags</a>', tp)
         self.assertNotIn('class="active">Posts</a>', tp)
+        self.assertIn('<h1 class="page-title page-title--index">#Git</h1>', tp)
 
     def test_article_page_marks_neither_posts_nor_tags(self):
         post = {
@@ -727,18 +730,33 @@ class TestMermaidSupport(unittest.TestCase):
 
 class TestSiteDescription(unittest.TestCase):
 
-    def test_site_description_persona(self):
+    def test_site_description_matches_readme_hero(self):
+        self.assertEqual(
+            sync.SITE_IDENTITY,
+            'Frontend Tech Lead & TPM · 12+ yrs in software',
+        )
+        self.assertEqual(
+            sync.SITE_FOCUS,
+            'Now writing field notes on AI integration, governance & Agent / MCP protocol edges'
+            ' — tool calling, sessions & auth.',
+        )
         self.assertEqual(
             sync.SITE_DESCRIPTION,
-            'Frontend Tech Lead & TPM (12+ yrs, ex-Lenovo) · Field notes on enterprise '
-            'control planes, AI governance & Agent/MCP protocol edges',
+            f'{sync.SITE_IDENTITY}. {sync.SITE_FOCUS}',
         )
 
-    def test_index_page_sub_uses_site_description(self):
+    def test_index_is_posts_list_without_about(self):
         html_out = sync._render_index([], {})
-        escaped = html.escape(sync.SITE_DESCRIPTION)
-        self.assertIn(f'<p class="page-sub">{escaped}</p>', html_out)
-        self.assertIn(f'name="description" content="{escaped}"', html_out)
+        self.assertIn('<h1 class="page-title page-title--index">Posts</h1>', html_out)
+        self.assertNotIn('home-intro', html_out)
+        self.assertNotIn(sync.SITE_FOCUS, html_out.split('<main', 1)[-1])
+        self.assertIn('h1.page-title--index', sync._SITE_CSS)
+        self.assertIn('font-size: 1.5rem', sync._SITE_CSS)
+        self.assertIn(
+            f'name="description" content="{html.escape(sync.SITE_DESCRIPTION)}"',
+            html_out,
+        )
+        self.assertIn(f'class="site-title" href="/hanalice/">{sync.SITE_BRAND}</a>', html_out)
 
 
 class TestIndexCardDescription(unittest.TestCase):
