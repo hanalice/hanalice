@@ -1,7 +1,7 @@
 # Blog topic backlog（滚动选题）
 
 > 单一事实源。由 **选题 Scout** 持续补充；**写稿 Writer** 只消费 `ready`；**审阅 Reviewer** 更新状态；**协调 Coordinator** 仅在审过之后标 `published` 并推送。  
-> 准入门槛见 `docs/skills/agent_blog_writing.md` §2。  
+> 准入门槛见 `docs/skills/agent_blog_writing.md` §2。backlog-only PR 的标题与正文见同文 §6.2.1（先写人话摘要，机器明细放后面）。  
 > 本文件会不断变长/改状态——**不是**写死在规范里的固定菜单。
 
 ## 状态说明

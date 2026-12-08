@@ -4,7 +4,8 @@
 > **结构标杆范文：** `posts/durable_agent_execution.md`（问题→根因→机制/解法→同一案例错对→清单→小结+参考）。  
 > **语气与深度参考：** `posts/mcp_tool_design_valid_but_wrong.md`、`posts/agent_write_idempotency.md`（仍须含 `description`）。  
 > 用语细则另见同目录 `github_profile_engineering.md` §8。  
-> **选题来源：** 滚动文件 `docs/blog-backlog.md`（由选题 Agent 持续补充，**不是**本文内的固定列表）。
+> **选题来源：** 滚动文件 `docs/blog-backlog.md`（由选题 Agent 持续补充，**不是**本文内的固定列表）。  
+> **backlog / 流水线 PR：** 标题与正文的双层读者见 §6.2.1。公开博文仍按 §1、§3.2、§4.1，人话优先。
 
 ---
 
@@ -39,7 +40,7 @@
 - 文件：`docs/blog-backlog.md`  
 - **禁止**把「当前热门选题列表」写死在本规范正文；规范只定义门槛与格式  
 - 状态机：`idea` → `ready` → `writing` → `in_review` → `published` | `rejected` | `parked`  
-- 选题 Agent：**只负责**调研并追加/更新 backlog（可改优先级，不直接写 `posts/`）  
+- 选题 Agent：**只负责**调研并追加/更新 backlog（可改优先级，不直接写 `posts/`）。backlog-only PR 新开或更新时，标题与正文按 §6.2.1  
 - 写稿 Agent：只从状态为 `ready`、且已通过 §6.1 开写确认的条目里取最高优先级一条，改为 `writing`  
 - **Ready ≥ 3 是库存目标，不是单篇写稿门槛。** 已有 `ready` 条目，只要 Scout 确认真实来源、机制深度、且不与已发文或 `in_review` 重复，就可以开写。不得仅因 Ready < 3 而 SKIP  
 - Ready < 3 **自动触发** Scout 补库，包括一篇发布之后的库存复查。补库不放宽 §2.1，也不把浅题硬升 `ready` 来凑数  
@@ -167,10 +168,10 @@ description: 一两句说清失败面 + 结论（约 80～160 字，供卡片摘
 
 | 角色 | 职责 | 读写 |
 | --- | --- | --- |
-| **选题 Scout** | 调研 Agent 领域新坑；写入/更新 `docs/blog-backlog.md`；只开 backlog-only PR | 读写 backlog；只读 `posts/`。不自合并、不发布、不写 `posts/` |
+| **选题 Scout** | 调研 Agent 领域新坑；写入/更新 `docs/blog-backlog.md`；只开 backlog-only PR。标题与正文按 §6.2.1：先写人话摘要，机器明细放后面 | 读写 backlog；只读 `posts/`。不自合并、不发布、不写 `posts/` |
 | **写稿 Writer** | 取一条已确认的 `ready`；**按本文 §3「顶部问题卡 + 六段深度正文」**写 `posts/*.md`（含强制 `description`）；本地成稿。库存不足不是 SKIP 理由 | 读写 posts + backlog 状态 |
-| **审阅 Reviewer** | 按 §7 验收；Approve = ship-ready；不够深、问题卡不合格，或正文大段违反 §4.1 排障人话（生造词、未解释英文黑话、主语或因果不清导致读不懂）则 request changes，要求改写后再放行，不软通过 | 只读 posts；写 backlog 状态与审阅记录 |
-| **协调 Coordinator** | 排期、拉通 Scout→Writer→Reviewer；质检并自动合并通过的 backlog-only PR；**Reviewer Approve 后立即发布**（不等 Alice「批准 push」）；更新 backlog→`published` 并同步补录 1 行到 `docs/agent_cheatsheet.md`；核对站点并在群里优先贴出 300 字问题卡 + 原文链接与 commit/PR | 编排；合并；不代替三人调研/写稿/审稿 |
+| **审阅 Reviewer** | 按 §7 验收；Approve = ship-ready；不够深、问题卡不合格，或正文大段违反 §4.1 排障人话（生造词、未解释英文黑话、主语或因果不清导致读不懂）则 request changes，要求改写后再放行，不软通过。审到 backlog / 同类流水线 PR 时，标题或开头人读不懂则按 §6.2.1 要求改写后再放行 | 只读 posts；写 backlog 状态与审阅记录 |
+| **协调 Coordinator** | 排期、拉通 Scout→Writer→Reviewer；质检并自动合并通过的 backlog-only PR（含 §6.2.1：标题或开头人读不懂则要求改写后再合）；**Reviewer Approve 后立即发布**（不等 Alice「批准 push」）；更新 backlog→`published` 并同步补录 1 行到 `docs/agent_cheatsheet.md`；核对站点并在群里优先贴出 300 字问题卡 + 原文链接与 commit/PR | 编排；合并；不代替三人调研/写稿/审稿 |
 
 **节奏：** 自动写稿日 **Tue/Fri（每周两篇，Asia/Shanghai）**；周末留给 Alice **审已推送正文**，她可手工改再提交。轻量补库与 §6.1 的 Ready < 3 规则是同一条，不另设更松门槛。  
 **群聊：** 频道 `Blog Pipeline` = Scout + Writer + Reviewer + Coordinator。
@@ -184,9 +185,9 @@ description: 一两句说清失败面 + 结论（约 80～160 字，供卡片摘
 
 ### 6.2 backlog-only PR（Scout 补库）
 
-Scout 把选题改动做成 **backlog-only PR**，自己不合、不发布。
+Scout 把选题改动做成 **backlog-only PR**，自己不合、不发布。新开和更新时，标题与正文按 §6.2.1：先写给人看的摘要，机器明细放后面。
 
-Coordinator 合并前逐项质检。任一项失败：先修复、再审，通过前不合。
+Coordinator 合并前逐项质检。任一项失败：先修复、再审，通过前不合。Reviewer 审到 backlog / 同类流水线 PR 时，第 8 项与 §4.1 同一标准：人读不懂就要求改写，不软通过。
 
 1. **来源 / 版本 / 状态**与当前 issue、PR、advisory、规范原文一致  
 2. **深度**过 §2.1，不是概念清单或浅题凑数  
@@ -194,11 +195,44 @@ Coordinator 合并前逐项质检。任一项失败：先修复、再审，通�
 4. **队列**：`ready` 条数与 Writer 顺序写得清，且与 diff 一致  
 5. **状态不回退**：`writing` / `in_review` / `published` 不得改回 `ready`。`mcp-streamable-http-404-session-stuck` 保持 `published`  
 6. **文件范围**：通常只允许 `docs/blog-backlog.md`。不得改 `posts/`，不得夹带无关编辑  
-7. **可合并**，且所需 CI / check 为通过
+7. **可合并**，且所需 CI / check 为通过  
+8. **双层读者（§6.2.1）**：标题和正文开头用白话写清改啥、为啥、背景、解决了啥。issue 号、错误码、提交、时间戳、API 名、边界清单不得独占标题或第一段。人读不懂则要求改写后再合。机器明细不删，放在人话摘要之后。
 
 通过后 Coordinator **自动**以普通 merge commit 合入，不就这一份 PR 再向 Alice 要合并确认。
 
 分支维护：diff 与上述状态已经对当前 `main` 核对干净时，不为无关的流量滚存反复 rebase。不得在未获必需确认时覆盖远端历史（force-push 或改写已推送提交）。
+
+### 6.2.1 双层读者（Scout backlog / 同类流水线 PR）
+
+公开博文（`posts/` 的标题、`description`、问题卡、六段正文）仍是**人话优先**。读者是来排障的工程师，规则见 §1、§3.2、§4.1。本节不改那些规则，也不把博文拆成「给人看 / 给机器看」两层。
+
+Scout 的 backlog-only PR，以及同类只在流水线里流转的 PR（补库、选题更正、状态对齐），标题和正文有**两层读者**：Alice 要能看懂在改什么；Agent 和 CI 要能核对来源、版本和边界。两层都要写，顺序固定。新开和更新已有 PR 都算。更新时改标题和正文开头；不要只在评论里补人话、标题仍留给机器读。
+
+1. **人话层（必须，放最前）。** 标题，以及正文开头的几条，用白话中文回答四件事：**主要改啥、为啥改、背景是啥、解决了啥。** 几条短句即可，写在 `## 给人看的摘要`（或正文最前面的几条）。标题要人一眼能读懂：去掉前缀后，仍能看出改了哪条、为什么改。不要只堆 issue 号、API 名，或未翻译的英文说法。`docs(scout):` 这类轻前缀可以用，但前缀后面仍须是人能读的意思；前缀不能代替这四件事。
+2. **机器层（其次，放在人话摘要之后）。** issue / PR 号、错误码、commit、时间戳、API 标识、边界核对清单，写在人话摘要后面。放在 `## 机器核验明细`，或放进 Test plan。不要写进标题，也不要写进正文第一段。
+3. **机器明细不删。** Agent 核验仍要这些事实（来源、版本、状态、边界、队列）。只是降到人话摘要之下，不从 PR 里拿掉。缺了机器明细，第 1–5 项质检做不了，同样先补再合。
+
+**正反示例（同一件事，取材自 backlog PR #182 的标题）：**
+
+- 反例标题：`docs(scout): fold rust-sdk #1552 and #1522 merges into stdio ready entry`
+- 正例标题：`更新选题库：stdio 超长响应这条补上 rust-sdk 主线已修、正式包未发`
+
+反例标题只有仓库前缀、issue 号和英文说法，人看不出改了哪条选题、主线已修还是包已发。正例标题直接写出：更新的是选题库，补的是 stdio 超长响应这条，事实是 rust-sdk 主线已修、正式包还没发。若要保留前缀，人话仍须留在标题里，例如 `docs(scout): 更新选题库：stdio 超长响应这条补上 rust-sdk 主线已修、正式包未发`。#1552、#1522、错误码、merge commit 仍要写，放在 `## 机器核验明细` 或 Test plan，不放进标题和第一段。
+
+正文开头同一标准。反例是把核验事实当第一段；正例先用几条回答那四件事，编号和接口名放后面：
+
+```markdown
+## 给人看的摘要
+- **改啥：** 只更新选题库里「stdio 超长响应」这条 ready 的备注，不改已发文。
+- **为啥改：** 上游主线刚合进相关修复，备注还是旧事实，写稿会把「发布版会挂」和「主线已改善」写混。
+- **背景：** 工具结果超长时，默认客户端会一直等到超时。主线已能对一部分超大响应尽快报错；最新正式包还没带上。
+- **解决了啥：** 这条的版本事实补全了，方便后面写准。这是补库，不是发新文。
+
+## 机器核验明细
+- rust-sdk #1552、#1522 的合入状态、正式包版本、错误码、commit、边界 issue 写在这里（或写进 Test plan）。
+```
+
+**质检（Reviewer / Coordinator）：** 标题或正文开头人读不懂——只剩编号、接口名、未翻译的英文说法，或四件事缺了任一件——按 §4.1 的同一标准 **要求改写后再合并**，不软通过。改写只调标题和开头的顺序与措辞；机器明细留在人话摘要之后。
 
 ### 6.3 文章发布
 
@@ -242,7 +276,7 @@ Coordinator 合并前逐项质检。任一项失败：先修复、再审，通�
 
 | 文档 | 管什么 |
 | --- | --- |
-| 本文 | 写什么、怎么写、库存/补库、backlog-only 合并、发布与验收 |
+| 本文 | 写什么、怎么写、库存/补库、backlog-only 合并（§6.2.1 双层读者）、发布与验收 |
 | `docs/blog-backlog.md` | **滚动选题**（持续变化） |
 | `github_profile_engineering.md` | 仓库/Actions/用语 §8 |
 | `posts/durable_agent_execution.md` | **结构标杆** |
