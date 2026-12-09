@@ -1,0 +1,31 @@
+name: 选题建议 / 边界案例投稿
+description: 推荐想看的 Agent / MCP / AI 工程化主题，或分享你踩过的真实边界坑
+title: "[选题] "
+labels: ["topic-idea"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: 主题或踩坑标题
+      description: 用一句话概括你想探讨的问题或边界场景
+      placeholder: "例如：MCP Streamable HTTP 断线重连后的会话状态恢复"
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 场景背景与关键现象
+      description: 简述触发条件、预期与实际行为差异，或希望文章重点拆解的角度
+      placeholder: "触发环境 / 现象 / 相关协议或 SDK 版本（可选）"
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: 参考资料（可选）
+      description: 相关的 Issue、Spec 章节、PR 或复现片段链接
+      placeholder: "https://..."
+    validations:
+      required: false

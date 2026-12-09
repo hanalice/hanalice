@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 开放讨论与技术交流（GitHub Discussions）
+    url: https://github.com/hanalice/hanalice/discussions
+    about: 阅读感想、开放式提问、Agent/MCP 架构探讨，欢迎移步 Discussions 交流
+  - name: 访问博客站点
+    url: https://hanalice.github.io/hanalice/
+    about: 浏览按标签归档的全部历史文章与速查表

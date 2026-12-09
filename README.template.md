@@ -32,4 +32,8 @@
   <a href="https://hanalice.github.io/hanalice/">Blog Site →</a>
 </p>
 
+<p align="right">
+  <sub>Code: <a href="./LICENSE">MIT</a> · Posts & Docs: <a href="./posts/LICENSE">CC BY 4.0</a></sub>
+</p>
+
 <!-- STATUS: HEALTHY, LAST_SYNC: {{LAST_SYNC}} -->

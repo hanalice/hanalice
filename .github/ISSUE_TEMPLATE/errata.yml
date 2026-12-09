@@ -1,0 +1,34 @@
+name: 文章勘误 / 内容过期
+description: 反馈文章中的事实错误、代码/协议变更、排版问题或失效链接
+title: "[勘误] "
+labels: ["errata"]
+body:
+  - type: input
+    id: article
+    attributes:
+      label: 涉及文章
+      description: 请填写文章标题、文件名（如 posts/xxx.md）或博客页面链接
+      placeholder: "例如：posts/mcp_protocol_version_header_selects_era.md"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 问题类型
+      options:
+        - 技术事实 / 逻辑勘误
+        - 协议或版本变更导致内容过期
+        - 代码片段无法运行
+        - 链接失效 / 排版错别字
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: 具体说明与修改建议
+      description: 请简述出错位置、最新规范/行为或参考链接
+      placeholder: "例如：原文第 X 节提到的行为已在某版本变更，参考链接：..."
+    validations:
+      required: true
