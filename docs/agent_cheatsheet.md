@@ -1,5 +1,7 @@
 # Agent / MCP / Host 工程踩坑速查表
 
+[← 返回仓库主页](../README.md) · [全部长文](../posts) · [标签索引](../tags) · [在线博客](https://hanalice.github.io/hanalice/) · [Discussions 讨论区](https://github.com/hanalice/hanalice/discussions)
+
 > 把 [`posts/`](../posts) 中 2026-09 起的深度技术长文（共 30 篇）按主题压成「症状 → 一句话铁律」字典。平时无需通读长文，遇到对应症状再点链接查阅原文。  
 > 写作与维护规范见 [`docs/skills/agent_blog_writing.md`](./skills/agent_blog_writing.md)。
 
@@ -67,3 +69,11 @@
 | :--- | :--- | :--- |
 | [答案对了，评估却是假绿](../posts/trajectory_eval_false_green.md) | 最终答案对了，但过程乱调工具、空转，或者成本爆炸 | 不能只看最终答案，必须补上**过程指标**（工具有没有用对、步数有没有超、有没有不该有的副作用） |
 | [长程错误归因](../posts/long_horizon_decisive_error.md) | 长链条失败时，修了第一个报错仍救不了终局 | 第一个错 ≠ 决定性错误，用**反事实可修复性与 Point-of-Commitment** 定位根因步 |
+
+---
+
+## 觉得有用 / 遇到新坑？
+
+- **收藏持续更新**：本速查表随新文章持续增补，欢迎给 [hanalice/hanalice](https://github.com/hanalice/hanalice) 点个 **Star** 方便回查。
+- **补充案例或提问**：如果遇到表里没覆盖的 Agent / MCP 边界故障，或对某条铁律有不同实践，欢迎在 [Discussions](https://github.com/hanalice/hanalice/discussions) 留言交流。
+- **更多内容**：[返回仓库主页](../README.md) · [浏览全部文章](../posts) · [在线阅读（Blog Site）](https://hanalice.github.io/hanalice/)
