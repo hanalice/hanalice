@@ -2,7 +2,7 @@
 
 [← 返回仓库主页](../README.md) · [全部长文](../posts) · [标签索引](../tags) · [在线博客](https://hanalice.github.io/hanalice/) · [Discussions 讨论区](https://github.com/hanalice/hanalice/discussions)
 
-> 把 [`posts/`](../posts) 中 2026-09 起的深度技术长文（共 30 篇）按主题压成「症状 → 一句话铁律」字典。平时无需通读长文，遇到对应症状再点链接查阅原文。  
+> 把 [`posts/`](../posts) 中 2026-09 起的深度技术长文（共 31 篇）按主题压成「症状 → 一句话铁律」字典。平时无需通读长文，遇到对应症状再点链接查阅原文。  
 > 写作与维护规范见 [`docs/skills/agent_blog_writing.md`](./skills/agent_blog_writing.md)。
 
 ---
@@ -19,7 +19,7 @@
 
 ---
 
-## 二、MCP 协议、发现与运行时边界（13 篇）
+## 二、MCP 协议、发现与运行时边界（14 篇）
 
 | 文章 | 踩坑症状 | 一句话核心铁律 |
 | :--- | :--- | :--- |
@@ -36,6 +36,7 @@
 | [Streamable HTTP 404 卡死](../posts/mcp_streamable_http_404_session_stuck.md) | 服务端重启后客户端死扛旧 session id 一直 404 | 带会话 404 触发无 session id 重初始化，但工具调用须按安全性有界重放 |
 | [回了 202 回答被丢](../posts/mcp_input_required_replaces_server_request.md) | 服务端另发请求去要回答，被 202 收下后丢掉，调用一直挂着 | 要补充输入时在本次结果里返回，不要另发请求；缺结果类型的跨版本结果直接拒绝 |
 | [MCP 请求头写错或漏传版本号，服务端静默降级还回 200](../posts/mcp_protocol_version_header_selects_era.md) | 请求头里的版本号写错或没传，服务端按旧协议静默处理，仍然回 200 | 协议代际看请求体里的版本，请求头只用来核对；对不上，或新请求漏了版本头，必须回 400，不能降级成 200 |
+| [确认框还没弹：带 outputSchema 的工具，input_required 被当成缺了 structuredContent](../posts/mcp_call_tool_output_schema_rejects_input_required.md) | 工具带了 `outputSchema`，服务器先回确认用的 `input_required`，客户端却按完成结果检查 `structuredContent` 并抛 `-32600`，确认框出不来 | 完成结果的 outputSchema 门不能跑在 `input_required` 上；中间结果先交回确认请求 |
 
 ---
 
