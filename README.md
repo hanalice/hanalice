@@ -23,11 +23,11 @@
 ## ✍️ Latest Stream
 
 <!-- BLOG-POST-LIST:START -->
+- [2026-12-11] [工具回了超过 16 MiB 的结果，旧版客户端会一直等到超时；3.13.0 只修好能认出编号的那部分](./posts/mcp_stdio_max_line_length_no_reply.md)
 - [2026-12-08] [确认框还没弹：带 outputSchema 的工具，input_required 被当成缺了 structuredContent](./posts/mcp_call_tool_output_schema_rejects_input_required.md)
 - [2026-11-30] [MCP 请求头写错或漏传版本号，服务端静默降级还回 200](./posts/mcp_protocol_version_header_selects_era.md)
 - [2026-11-27] [服务端回了 202，回答被丢掉，调用一直挂着](./posts/mcp_input_required_replaces_server_request.md)
 - [2026-11-25] [两个请求同时刷新登录，旧令牌被重复使用，整次授权作废](./posts/mcp_oauth_rotating_refresh_token_race.md)
-- [2026-11-20] [工具列表只拉了第一页就当完整，后面的工具从没注册上](./posts/mcp_list_pagination_cursor_not_drained.md)
 <!-- BLOG-POST-LIST:END -->
 
 <p align="right">
@@ -41,4 +41,4 @@
   <sub>Code: <a href="./LICENSE">MIT</a> · Posts & Docs: <a href="./posts/LICENSE">CC BY 4.0</a></sub>
 </p>
 
-<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-10 15:19:41 -->
+<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-11 04:54:46 -->
