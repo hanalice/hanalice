@@ -7,7 +7,7 @@
 
 *Now writing field notes on AI integration, governance & Agent / MCP protocol edges — tool calling, sessions & auth.*
 
-<sub>Repo views: 631 · Site views: 75</sub>
+<sub>Repo views: 631 · Site views: 77</sub>
 
 </div>
 
@@ -41,4 +41,4 @@
   <sub>Code: <a href="./LICENSE">MIT</a> · Posts & Docs: <a href="./posts/LICENSE">CC BY 4.0</a></sub>
 </p>
 
-<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-14 15:33:46 -->
+<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-15 20:15:51 -->
