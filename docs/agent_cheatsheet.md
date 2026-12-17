@@ -2,7 +2,7 @@
 
 [← 返回仓库主页](../README.md) · [全部长文](../posts) · [标签索引](../tags) · [在线博客](https://hanalice.github.io/hanalice/) · [Discussions 讨论区](https://github.com/hanalice/hanalice/discussions)
 
-> 把 [`posts/`](../posts) 中 2026-09 起的深度技术长文（共 32 篇）按主题压成「症状 → 一句话铁律」字典。平时无需通读长文，遇到对应症状再点链接查阅原文。  
+> 把 [`posts/`](../posts) 中 2026-09 起的深度技术长文（共 33 篇）按主题压成「症状 → 一句话铁律」字典。平时无需通读长文，遇到对应症状再点链接查阅原文。  
 > 写作与维护规范见 [`docs/skills/agent_blog_writing.md`](./skills/agent_blog_writing.md)。
 
 ---
@@ -19,7 +19,7 @@
 
 ---
 
-## 二、MCP 协议、发现与运行时边界（15 篇）
+## 二、MCP 协议、发现与运行时边界（16 篇）
 
 | 文章 | 踩坑症状 | 一句话核心铁律 |
 | :--- | :--- | :--- |
@@ -30,6 +30,7 @@
 | [超过 16 MiB 的工具结果被丢掉](../posts/mcp_stdio_max_line_length_no_reply.md) | stdio 工具回了一行超过 16 MiB 的结果，旧版客户端把这行丢掉，调用一直等到自己超时 | 行长上限可以丢掉超长的一行，但不能让还在等的调用一直没有回复；3.13.0 只在能认出响应 id 时立刻失败 |
 | [一个服务连了两个客户端](../posts/mcp_server_instance_reuse_cross_client_leak.md) | 多个客户端共用同一个服务实例，回复和通知发错人 | 强制**每个连接一个独立实例**，发现被第二个连接复用就立刻失败 |
 | [回复发错了请求](../posts/mcp_request_stream_id_key_collision.md) | 数字和字符串编号被当成同一个，回复发到了别的请求上 | 编号必须保留原本类型、内外部分开、拒绝重复注册，并按所属连接清理 |
+| [长调用跑满五分钟，会话被当成空闲收掉](../posts/mcp_session_keep_alive_evicts_inflight.md) | 工具调用超过默认 5 分钟、中间不发事件时，rmcp 3.12.0 和 3.12.1 把还在执行的会话拆掉，客户端收不到结果 | 空闲超时到点时先看客户端是否还连着未完成请求的流：还连着就延长会话，离开再回收，不能无条件拆会话也不能关掉超时 |
 | [取消未透传](../posts/mcp_cancellation_not_propagated.md) | 客户端超时了，服务端工具还在跑，迟到取消还断连 | 放弃即发 `notifications/cancelled`，收到取消后不再回包，保证单一终态 |
 | [工具报错被当成格式错误吞掉](../posts/mcp_output_schema_validation_swallows_tool_errors.md) | 工具报错被当成格式错误吞掉，模型拿不到真正的失败原因 | 先看这是不是失败结果，**失败分支不要拿成功结构去做校验**，把能改错的信息留住 |
 | [进度和结果同包被当成断连](../posts/mcp_progress_same_chunk_unknown_token.md) | 进度和结果挤在同一个包里，客户端把不认识的进度当成断连 | 包里的先后不等于处理顺序；不要用进度通知当完成信号，不认识的进度只记日志，不要断开连接 |
