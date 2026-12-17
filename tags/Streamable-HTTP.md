@@ -1,9 +1,10 @@
 # Posts Tagged With: #Streamable-HTTP
 
-Total: 4 posts
+Total: 5 posts
 
 ---
 
+- [2026-12-15] [工具跑了五分钟还没返回，旧版服务端把会话收掉，客户端收不到结果](../posts/mcp_session_keep_alive_evicts_inflight.md)
 - [2026-11-30] [MCP 请求头写错或漏传版本号，服务端静默降级还回 200](../posts/mcp_protocol_version_header_selects_era.md)
 - [2026-11-27] [服务端回了 202，回答被丢掉，调用一直挂着](../posts/mcp_input_required_replaces_server_request.md)
 - [2026-11-18] [MCP 回复发错了请求：数字和字符串编号被当成同一个](../posts/mcp_request_stream_id_key_collision.md)
