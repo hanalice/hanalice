@@ -23,11 +23,11 @@
 ## ✍️ Latest Stream
 
 <!-- BLOG-POST-LIST:START -->
+- [2026-12-24] [服务器连不上了，Python MCP 客户端却报「任务被取消」](./posts/mcp_streamable_http_post_failure_looks_cancelled.md)
 - [2026-12-18] [SSE 断线带着 Last-Event-ID 重连，服务端把读过的那条又发了一遍](./posts/mcp_sse_resume_replays_last_event.md)
 - [2026-12-15] [工具跑了五分钟还没返回，旧版服务端把会话收掉，客户端收不到结果](./posts/mcp_session_keep_alive_evicts_inflight.md)
 - [2026-12-11] [工具回了超过 16 MiB 的结果，旧版客户端会一直等到超时；3.13.0 只修好能认出编号的那部分](./posts/mcp_stdio_max_line_length_no_reply.md)
 - [2026-12-08] [确认框还没弹：带 outputSchema 的工具，input_required 被当成缺了 structuredContent](./posts/mcp_call_tool_output_schema_rejects_input_required.md)
-- [2026-11-30] [MCP 请求头写错或漏传版本号，服务端静默降级还回 200](./posts/mcp_protocol_version_header_selects_era.md)
 <!-- BLOG-POST-LIST:END -->
 
 <p align="right">
@@ -41,4 +41,4 @@
   <sub>Code: <a href="./LICENSE">MIT</a> · Posts & Docs: <a href="./posts/LICENSE">CC BY 4.0</a></sub>
 </p>
 
-<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-23 07:10:27 -->
+<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-24 01:06:12 -->
