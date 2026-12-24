@@ -1,9 +1,11 @@
 # Posts Tagged With: #Reliability
 
-Total: 5 posts
+Total: 7 posts
 
 ---
 
+- [2026-12-24] [服务器连不上了，Python MCP 客户端却报「任务被取消」](../posts/mcp_streamable_http_post_failure_looks_cancelled.md)
+- [2026-12-18] [SSE 断线带着 Last-Event-ID 重连，服务端把读过的那条又发了一遍](../posts/mcp_sse_resume_replays_last_event.md)
 - [2026-10-23] [客户端超时了，工具还在跑：MCP 取消没过线，迟到的取消又把连接打断](../posts/mcp_cancellation_not_propagated.md)
 - [2026-10-14] [一个 429 打出成倍的上游请求：Agent 自己重试，SDK 又自动重试](../posts/layered_retry_amplification.md)
 - [2026-10-12] [一次中断，整个会话永远 400：工具调用和结果没有配成对](../posts/orphan_tool_call_session_wedge.md)

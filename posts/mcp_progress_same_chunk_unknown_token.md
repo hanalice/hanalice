@@ -1,7 +1,7 @@
 ---
 title: 进度和结果挤在同一个包里，客户端误当成断连
 date: 2026-10-30
-tags: Agent, MCP, Progress, Stdio, Runtime
+tags: Agent, MCP, Progress, stdio, Runtime
 description: 同 chunk 内 progress 被排到 result 后 → unknown token；Host 可能 STDIO connection dropped 并截断在途调用。wire≠派发顺序；终端 progress 不做完成闸门。Agent Runtime Failure Handling 系列第 3 篇。
 ---
 

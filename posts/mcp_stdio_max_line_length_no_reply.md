@@ -1,7 +1,7 @@
 ---
 title: 工具回了超过 16 MiB 的结果，旧版客户端会一直等到超时；3.13.0 只修好能认出编号的那部分
 date: 2026-12-11
-tags: Agent, MCP, Stdio, Transport, Line-Length
+tags: Agent, MCP, stdio, Transport, Line-Length
 description: 工具通过 stdio 回了超过 16 MiB 的一行结果时，rmcp 3.12.1 及更早会把这行丢掉，调用方一直等到自己超时。3.13.0 只在能认出这条响应的 id 时立刻以 -32603 失败；认不出 id 的响应仍然没有回复。
 ---
 

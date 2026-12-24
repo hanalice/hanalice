@@ -40,6 +40,48 @@ TOP_TAG_FILTERS = 12  # homepage filter chips: top N tags by post count
 MAX_CARD_TAGS = 3  # index cards: show at most N chips, then +N
 
 
+# 标签规范名：官方专名优先；没有单一官方大小写的通用词沿用站内已有写法。
+# 键一律小写。optionalDependencies 同时接受连字符写法。
+_TAG_CANONICAL = {
+    'agent': 'Agent',
+    'mcp': 'MCP',
+    'reliability': 'Reliability',
+    'streamable-http': 'Streamable-HTTP',
+    'sse': 'SSE',
+    'stdio': 'stdio',
+    'list_changed': 'list_changed',
+    'python-sdk': 'Python-SDK',
+    'http': 'HTTP',
+    'json-rpc': 'JSON-RPC',
+    'vite': 'Vite',
+    'rolldown': 'Rolldown',
+    'rspack': 'Rspack',
+    'pnpm': 'pnpm',
+    'ci': 'CI',
+    'optional-dependencies': 'optionalDependencies',
+    'optionaldependencies': 'optionalDependencies',
+}
+
+
+def _parse_tags(raw):
+    """Parse frontmatter tags from `a, b` or YAML `[a, b]` lists, then canonicalize."""
+    text = (raw or '').strip()
+    if len(text) >= 2 and text[0] == '[' and text[-1] == ']':
+        text = text[1:-1].strip()
+    tags = []
+    seen = set()
+    for item in text.split(','):
+        name = item.strip()
+        if not name:
+            continue
+        key = name.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        tags.append(_TAG_CANONICAL.get(key, name))
+    return tags
+
+
 def parse_post(file_path):
     with open(file_path, 'r', encoding='utf-8') as f:
         content = f.read()
@@ -81,7 +123,7 @@ def parse_post(file_path):
     return {
         'title': meta['title'],
         'date': meta['date'],
-        'tags': [t.strip() for t in meta.get('tags', '').split(',') if t.strip()],
+        'tags': _parse_tags(meta.get('tags', '')),
         'path': file_path,
         'description': description,
         'body': body,

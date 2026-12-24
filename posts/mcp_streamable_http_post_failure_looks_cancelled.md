@@ -1,7 +1,7 @@
 ---
 title: "服务器连不上了，Python MCP 客户端却报「任务被取消」"
 date: 2026-12-24
-tags: [agent, mcp, streamable-http, python-sdk, reliability]
+tags: Agent, MCP, Streamable-HTTP, Python-SDK, Reliability
 description: "Python MCP 客户端默认关闭 keep_open_on_network_error，单次 POST 遇网络错误时异常逃进传输任务组，把网络故障报成 CancelledError 并连带取消同会话其他在途调用。"
 ---
 

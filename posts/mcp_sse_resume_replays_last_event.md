@@ -1,7 +1,7 @@
 ---
 title: "SSE 断线带着 Last-Event-ID 重连，服务端把读过的那条又发了一遍"
 date: 2026-12-18
-tags: [agent, mcp, streamable-http, sse, reliability]
+tags: Agent, MCP, Streamable-HTTP, SSE, Reliability
 description: "MCP Streamable HTTP 断线带 Last-Event-ID 重连时，rmcp 3.12.1 把该序号原样传给含起点的重放函数，导致已读事件重复投递；从 3.13.0 起（截至 3.16.0 沿用）改为从下一条重放并错开单独流编号 0。"
 ---
 

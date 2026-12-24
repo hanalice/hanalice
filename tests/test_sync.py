@@ -30,6 +30,41 @@ class TestParsePost(unittest.TestCase):
             self.assertEqual(result['date'], '2026-01-01')
             self.assertEqual(result['tags'], ['Git', 'Docker'])
 
+    def test_yaml_flow_list_tags_drop_brackets(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = self._post(
+                "---\ntitle: Hello\ndate: 2026-01-01\n"
+                "tags: [agent, mcp, reliability]\n---\nBody",
+                d,
+            )
+            result = sync.parse_post(p)
+            self.assertEqual(result['tags'], ['Agent', 'MCP', 'Reliability'])
+
+    def test_tags_canonicalize_official_spelling_and_dedupe(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = self._post(
+                "---\ntitle: Hello\ndate: 2026-01-01\n"
+                "tags: agent, Agent, mcp, Stdio, Http, vite, pnpm, "
+                "optional-dependencies, sse, python-sdk, ci\n---\nBody",
+                d,
+            )
+            result = sync.parse_post(p)
+            self.assertEqual(
+                result['tags'],
+                [
+                    'Agent',
+                    'MCP',
+                    'stdio',
+                    'HTTP',
+                    'Vite',
+                    'pnpm',
+                    'optionalDependencies',
+                    'SSE',
+                    'Python-SDK',
+                    'CI',
+                ],
+            )
+
     def test_missing_title_returns_none(self):
         with tempfile.TemporaryDirectory() as d:
             p = self._post("---\ndate: 2026-01-01\n---\nBody", d)
