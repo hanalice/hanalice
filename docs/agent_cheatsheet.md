@@ -2,7 +2,7 @@
 
 [← 返回仓库主页](../README.md) · [全部长文](../posts) · [标签索引](../tags) · [在线博客](https://hanalice.github.io/hanalice/) · [Discussions 讨论区](https://github.com/hanalice/hanalice/discussions)
 
-> 把 [`posts/`](../posts) 中 2026-09 起的深度技术长文（共 35 篇）按主题压成「症状 → 一句话铁律」字典。平时无需通读长文，遇到对应症状再点链接查阅原文。  
+> 把 [`posts/`](../posts) 中 2026-09 起的深度技术长文（共 36 篇）按主题压成「症状 → 一句话铁律」字典。平时无需通读长文，遇到对应症状再点链接查阅原文。  
 > 写作与维护规范见 [`docs/skills/agent_blog_writing.md`](./skills/agent_blog_writing.md)。
 
 ---
@@ -19,7 +19,7 @@
 
 ---
 
-## 二、MCP 协议、发现与运行时边界（18 篇）
+## 二、MCP 协议、发现与运行时边界（19 篇）
 
 | 文章 | 踩坑症状 | 一句话核心铁律 |
 | :--- | :--- | :--- |
@@ -37,6 +37,7 @@
 | [工具报错被当成格式错误吞掉](../posts/mcp_output_schema_validation_swallows_tool_errors.md) | 工具报错被当成格式错误吞掉，模型拿不到真正的失败原因 | 先看这是不是失败结果，**失败分支不要拿成功结构去做校验**，把能改错的信息留住 |
 | [进度和结果同包被当成断连](../posts/mcp_progress_same_chunk_unknown_token.md) | 进度和结果挤在同一个包里，客户端把不认识的进度当成断连 | 包里的先后不等于处理顺序；不要用进度通知当完成信号，不认识的进度只记日志，不要断开连接 |
 | [列表一更新就卡死](../posts/mcp_list_changed_reload_blocks_receive_loop.md) | 一收到列表变更通知就当场再拉列表，正在进行的调用被卡死 | 通知处理只安排后台刷新，不在收包回调里干等；下一轮开始前再对齐 |
+| [在 initialize 里顺手发通知导致连不上](../posts/mcp_initialize_handler_peer_use_hangs_connect.md) | 服务端在 `initialize` 处理函数里通过 `context.peer` 发通知或请求，客户端连接永久挂起且无报错 | 升级到 `rmcp 3.16.0+`（最新 `3.17.0`），或把通知移到 `on_initialized` 再发，握手期禁止发起服务端到客户端请求 |
 | [Streamable HTTP 404 卡死](../posts/mcp_streamable_http_404_session_stuck.md) | 服务端重启后客户端死扛旧 session id 一直 404 | 带会话 404 触发无 session id 重初始化，但工具调用须按安全性有界重放 |
 | [回了 202 回答被丢](../posts/mcp_input_required_replaces_server_request.md) | 服务端另发请求去要回答，被 202 收下后丢掉，调用一直挂着 | 要补充输入时在本次结果里返回，不要另发请求；缺结果类型的跨版本结果直接拒绝 |
 | [MCP 请求头写错或漏传版本号，服务端静默降级还回 200](../posts/mcp_protocol_version_header_selects_era.md) | 请求头里的版本号写错或没传，服务端按旧协议静默处理，仍然回 200 | 协议代际看请求体里的版本，请求头只用来核对；对不上，或新请求漏了版本头，必须回 400，不能降级成 200 |
