@@ -7,6 +7,9 @@
 
 *Now writing field notes on AI integration, governance & Agent / MCP protocol edges — tool calling, sessions & auth.*
 
+🔗 [在线阅读](https://hanalice.github.io/hanalice/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=flat&logo=github&logoColor=white)](https://hanalice.github.io/hanalice/)
+
 <sub>Repo views: 635 · Site views: 77</sub>
 
 </div>
@@ -23,11 +26,11 @@
 ## ✍️ Latest Stream
 
 <!-- BLOG-POST-LIST:START -->
-- [2026-12-24] [OpenAI Skydive 是什么？把鼠标交给 AI 前先看懂这几件事](./posts/skydive_intro_guide.md)
-- [2026-12-24] [服务器连不上了，Python MCP 客户端却报「任务被取消」](./posts/mcp_streamable_http_post_failure_looks_cancelled.md)
-- [2026-12-18] [SSE 断线带着 Last-Event-ID 重连，服务端把读过的那条又发了一遍](./posts/mcp_sse_resume_replays_last_event.md)
-- [2026-12-15] [工具跑了五分钟还没返回，旧版服务端把会话收掉，客户端收不到结果](./posts/mcp_session_keep_alive_evicts_inflight.md)
-- [2026-12-11] [工具回了超过 16 MiB 的结果，旧版客户端会一直等到超时；3.13.0 只修好能认出编号的那部分](./posts/mcp_stdio_max_line_length_no_reply.md)
+- [2026-12-24] [服务器连不上了，Python MCP 客户端却报「任务被取消」](https://hanalice.github.io/hanalice/posts/mcp_streamable_http_post_failure_looks_cancelled.html)
+- [2026-12-24] [OpenAI Skydive 是什么？把鼠标交给 AI 前先看懂这几件事](https://hanalice.github.io/hanalice/posts/skydive_intro_guide.html)
+- [2026-12-18] [SSE 断线带着 Last-Event-ID 重连，服务端把读过的那条又发了一遍](https://hanalice.github.io/hanalice/posts/mcp_sse_resume_replays_last_event.html)
+- [2026-12-15] [工具跑了五分钟还没返回，旧版服务端把会话收掉，客户端收不到结果](https://hanalice.github.io/hanalice/posts/mcp_session_keep_alive_evicts_inflight.html)
+- [2026-12-11] [工具回了超过 16 MiB 的结果，旧版客户端会一直等到超时；3.13.0 只修好能认出编号的那部分](https://hanalice.github.io/hanalice/posts/mcp_stdio_max_line_length_no_reply.html)
 <!-- BLOG-POST-LIST:END -->
 
 <p align="right">
@@ -41,4 +44,4 @@
   <sub>Code: <a href="./LICENSE">MIT</a> · Posts & Docs: <a href="./posts/LICENSE">CC BY 4.0</a></sub>
 </p>
 
-<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-24 07:21:07 -->
+<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-25 09:27:00 -->

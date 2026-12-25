@@ -418,6 +418,12 @@ def _inject_section(content, start_marker, end_marker, body):
     return before + start_marker + '\n' + body + '\n' + end_marker + after
 
 
+def _readme_post_url(post):
+    """Latest Stream 链到 GitHub Pages 上的文章页。"""
+    basename = post.get('basename') or os.path.splitext(os.path.basename(post['path']))[0]
+    return _site_url(f'posts/{basename}.html')
+
+
 def update_readme(posts, all_tags, daily_mascot=None):
     if not os.path.exists(README_TEMPLATE):
         sys.exit(f"Error: {README_TEMPLATE} not found.")
@@ -427,7 +433,10 @@ def update_readme(posts, all_tags, daily_mascot=None):
 
     if posts:
         post_list_str = '\n'.join(
-            [f"- [{p['date']}] [{p['title']}]({p['path']})" for p in posts[:README_LATEST_POSTS]]
+            [
+                f"- [{p['date']}] [{p['title']}]({_readme_post_url(p)})"
+                for p in posts[:README_LATEST_POSTS]
+            ]
         )
     else:
         post_list_str = "*暂时没有发布的博文，请在 /posts 目录下添加 Markdown 文件后自动同步。*"
