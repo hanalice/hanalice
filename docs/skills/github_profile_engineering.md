@@ -43,7 +43,7 @@
 
 ## 3. 页面结构规范 (Layout)
 主页 README 必须严格遵守“三段式”结构：
-1.  **Header (自我介绍区)：** 极简 Banner + 每日像素小人 + 核心一句话简介（写身份与领域，不写视觉风格词）。简介下方放「在线阅读」链接与 GitHub Pages 徽章，指向 `https://hanalice.github.io/hanalice/`。
+1.  **Header (自我介绍区)：** 极简 Banner + 每日像素小人 + 核心一句话简介（写身份与领域，不写视觉风格词）。简介下方放「在线阅读」链接，指向 `https://hanalice.github.io/hanalice/`。
 2.  **Middle (能力背书区)：** 
     *   **核心项目：** 以 Selected Projects 形式展示核心项目，支持 YouTube/文章外链。
 3.  **Footer (博文流区)：** 
