@@ -338,7 +338,10 @@ class TestUpdateReadme(unittest.TestCase):
             sync.update_readme(posts, {})
             with open(out) as f:
                 body = f.read()
-            self.assertEqual(body.count('](./posts/p'), sync.README_LATEST_POSTS)
+            live_prefix = f']({sync.SITE_BASE}/posts/p'
+            self.assertEqual(body.count(live_prefix), sync.README_LATEST_POSTS)
+            self.assertIn(f']({sync.SITE_BASE}/posts/p0.html)', body)
+            self.assertNotIn('](./posts/p', body)
             self.assertIn('Post 0', body)
             self.assertNotIn(f'Post {sync.README_LATEST_POSTS}', body)
 
