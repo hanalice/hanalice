@@ -975,7 +975,38 @@ class TestArticleToc(unittest.TestCase):
         self.assertIn('.post-layout.has-toc > article', sync._SITE_CSS)
         self.assertNotIn('minmax(0, 1fr) 240px', sync._SITE_CSS)
         self.assertIn('min-width: 960px', sync._SITE_CSS)
+        self.assertIn('max-width: 959px', sync._SITE_CSS)
         self.assertNotIn(':has(.post-layout.has-toc)', sync._SITE_CSS)
+        # 大屏有目录时仍保持行宽；窄屏正文铺满容器，与上方目录对齐
+        self.assertIn(
+            '.post-layout.has-toc > article,\n'
+            '  .post-layout.has-toc .prose {\n'
+            '    max-width: var(--measure);\n'
+            '  }',
+            sync._SITE_CSS,
+        )
+        self.assertNotIn(
+            '.post-layout.has-toc > article,\n'
+            '  .post-layout.has-toc .prose {\n'
+            '    max-width: none;\n'
+            '  }',
+            sync._SITE_CSS,
+        )
+        # 窄屏全宽必须写在 .prose 行宽之后，否则会被 72ch 盖掉
+        prose_idx = sync._SITE_CSS.find('.prose {\n  max-width: var(--measure);')
+        narrow_full_idx = sync._SITE_CSS.find(
+            '@media (max-width: 959px) {\n  article,\n'
+            '  .post-layout > article,\n'
+            '  .prose {\n    max-width: none;\n  }\n}'
+        )
+        self.assertGreater(prose_idx, -1)
+        self.assertGreater(narrow_full_idx, prose_idx)
+        self.assertIn(
+            'pre {\n  background: var(--code-bg);\n  padding: 1.1rem 1.2rem;\n'
+            '  overflow-x: auto;\n  max-width: 100%;',
+            sync._SITE_CSS,
+        )
+        self.assertIn('display: block;\n  overflow-x: auto;', sync._SITE_CSS)
         # TOC links stay muted (not bright blue by default)
         self.assertRegex(sync._SITE_CSS, r'\.toc-list a \{\s*color: var\(--muted\);')
 

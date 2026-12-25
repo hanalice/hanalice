@@ -8,7 +8,6 @@
 *Now writing field notes on AI integration, governance & Agent / MCP protocol edges — tool calling, sessions & auth.*
 
 🔗 [在线阅读](https://hanalice.github.io/hanalice/)
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=flat&logo=github&logoColor=white)](https://hanalice.github.io/hanalice/)
 
 <sub>Repo views: 635 · Site views: 77</sub>
 
@@ -44,4 +43,4 @@
   <sub>Code: <a href="./LICENSE">MIT</a> · Posts & Docs: <a href="./posts/LICENSE">CC BY 4.0</a></sub>
 </p>
 
-<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-25 02:22:13 -->
+<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-25 10:24:36 -->
