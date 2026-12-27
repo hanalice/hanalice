@@ -126,13 +126,13 @@ Host 侧检查清单：
 
 ### 3.3 并行批次异常：先落盘已完成 call/output 再抛
 
-#5332（**已合，v0.24.0+**）的方向：同 turn 一批工具里，兄弟失败 / guardrail 绊倒时，**已接受的 call/output 对**仍写入 Session / `run_data` / `to_input_list()` / `to_state()`；run 仍上报失败；被拒的 input / 未完成项不发布。升级到 v0.24.0+ 后，应用仍应保留业务幂等——PR 正文写明：保留历史**不保证**跨崩溃 / 持久化失败 / 模型新发调用的 exactly-once。
+[#5332](https://github.com/openai/openai-agents-python/pull/5332)（**已合，v0.24.0+**）的方向：同 turn 一批工具里，兄弟失败 / guardrail 绊倒时，**已接受的 call/output 对**仍写入 Session / `run_data` / `to_input_list()` / `to_state()`；run 仍上报失败；被拒的 input / 未完成项不发布。升级到 v0.24.0+ 后，应用仍应保留业务幂等——PR 正文写明：保留历史**不保证**跨崩溃 / 持久化失败 / 模型新发调用的 exactly-once。
 
 对仍停在 <0.24.0 的部署：不要假设 Session 在 `ToolInputGuardrailTripwireTriggered` 后仍含已完成兄弟项；应用层可在 `except` 里把已观察到的成功副作用写入外部账本，供下一 turn 提示模型「已创建票 T-1」。
 
 ### 3.4 审批后的 call 与 output 同事务；副作用另加业务幂等键
 
-#4126（**0.19.x+ 已合**）的方向：streamed 恢复路径上，显式批准过的 function tool 的 call/output **在 output guardrail 之前**持久化，与 `Runner.run` 对齐，避免 orphan call、也避免「人批过的副作用从历史上消失」。
+[#4126](https://github.com/openai/openai-agents-python/pull/4126)（**0.19.x+ 已合**）的方向：streamed 恢复路径上，显式批准过的 function tool 的 call/output **在 output guardrail 之前**持久化，与 `Runner.run` 对齐，避免 orphan call、也避免「人批过的副作用从历史上消失」。
 
 无论 SDK 版本如何，危险写工具仍应带稳定业务幂等键（交叉：[写操作幂等](posts/agent_write_idempotency.md)）——审批层正确 ≠ 可删工具层。审批泄漏或历史丢失时，幂等键是最后一道收敛。
 

@@ -146,13 +146,13 @@ if (validator && result.structuredContent && !result.isError) {
 
 ### 3.4 Server 自检：成功结果必须通过自己发布的 schema
 
-#3224 说明 schema 生成与序列化是两条路径，会悄悄分叉（`NotRequired` → dump 出 `null`）。发版前契约测试：
+[#3224](https://github.com/modelcontextprotocol/python-sdk/issues/3224) 说明 schema 生成与序列化是两条路径，会悄悄分叉（`NotRequired` → dump 出 `null`）。发版前契约测试：
 
 - 遍历每个工具的成功路径（含可选字段缺省、`null`、嵌套）
 - 每个 `structuredContent` 用该工具**当时发布的** `outputSchema` 校验
 - text block 与 `structuredContent` 语义一致
 
-#3331 已合入 Python `main`：TypedDict 走 pydantic 原生路径，省略的可选键不再填 `null`。v1.x 是否 backport 不在本篇展开；要点是 **server 自洽是独立杠杆**，与客户端门控正交。
+[#3331](https://github.com/modelcontextprotocol/python-sdk/pull/3331) 已合入 Python `main`：TypedDict 走 pydantic 原生路径，省略的可选键不再填 `null`。v1.x 是否 backport 不在本篇展开；要点是 **server 自洽是独立杠杆**，与客户端门控正交。
 
 ### 3.5 观测：按工具统计 -32602 vs `isError`
 

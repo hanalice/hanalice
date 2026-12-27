@@ -139,11 +139,11 @@ fn has_awaited_request(&self) -> bool {
 
 ### 3.3 已合入的判断：截止时间一直走，到点再看客户端还在不在
 
-#1535 合入后的语义，以审阅通过时的说明为准：截止时间保持计时；到点时，只有客户端还连着一条还没应答的请求流，才延长会话。客户端已经离开的请求，会在 `keep_alive` 内被收掉。最后一条响应之后，整段窗口重新计。3.15.0 的测试 `keep_alive_should_not_close_session_when_client_awaits_request`、`keep_alive_should_close_session_when_client_abandons_request`、`keep_alive_should_restart_when_awaited_request_completes` 分别覆盖这三件事。本轮读的是测试源码，没有运行这些测试。
+[#1535](https://github.com/modelcontextprotocol/rust-sdk/pull/1535) 合入后的语义，以审阅通过时的说明为准：截止时间保持计时；到点时，只有客户端还连着一条还没应答的请求流，才延长会话。客户端已经离开的请求，会在 `keep_alive` 内被收掉。最后一条响应之后，整段窗口重新计。3.15.0 的测试 `keep_alive_should_not_close_session_when_client_awaits_request`、`keep_alive_should_close_session_when_client_abandons_request`、`keep_alive_should_restart_when_awaited_request_completes` 分别覆盖这三件事。本轮读的是测试源码，没有运行这些测试。
 
 不要把「只要有在途请求就暂停空闲计时」写成已经合入的做法。那是被要求修改的第一稿。也不要把评论里提到的单独上限 `max_request_age` 写成 3.13.0 到 3.15.0 已经有的配置。
 
-#1325 已在 2026-12-13 以 not planned 关闭。维护者写明按预期行为关闭：协商到 `2026-07-28` 的请求走无状态路径，断连时已经会取消；旧会话里，更早的规范说断连不算取消。这不改变本篇的空闲判断。不要把这次关闭写成旧会话里的断连已经会取消在途工具调用。
+[#1325](https://github.com/modelcontextprotocol/rust-sdk/issues/1325) 已在 2026-12-13 以 not planned 关闭。维护者写明按预期行为关闭：协商到 `2026-07-28` 的请求走无状态路径，断连时已经会取消；旧会话里，更早的规范说断连不算取消。这不改变本篇的空闲判断。不要把这次关闭写成旧会话里的断连已经会取消在途工具调用。
 
 ### 3.4 版本边界
 
