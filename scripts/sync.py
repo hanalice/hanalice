@@ -580,6 +580,48 @@ def _rewrite_relative_urls(fragment):
     )
 
 
+def _sibling_post_md_name(path):
+    """Return the sibling post filename if path is `<name>.md` or `./<name>.md`."""
+    m = re.fullmatch(r'(?:\./)?([^/]+\.md)', path, flags=re.IGNORECASE)
+    if not m:
+        return None
+    return m.group(1)
+
+
+def _rewrite_internal_post_md_path(path):
+    """Map an internal post .md path to the GitHub Pages .html path.
+
+    Handles posts/*.md (with optional ./, ../, /, or /hanalice/ prefixes) and
+    sibling links written as `<name>.md` or `./<name>.md` when that file exists
+    under POSTS_DIR. External URLs and non-post .md files are left unchanged.
+    """
+    if not path:
+        return path
+    if path.startswith(('http://', 'https://', '//')):
+        return path
+    # posts/foo.md, ./posts/foo.md, ../posts/foo.md, /posts/foo.md, /hanalice/posts/foo.md
+    if re.search(r'(?:^|/)posts/[^/]+\.md$', path, flags=re.IGNORECASE):
+        return re.sub(r'\.md$', '.html', path, flags=re.IGNORECASE)
+    name = _sibling_post_md_name(path)
+    if name and os.path.isfile(os.path.join(POSTS_DIR, name)):
+        stem = os.path.splitext(name)[0]
+        return f'posts/{stem}.html'
+    # After _rewrite_relative_urls, a missed sibling link becomes /hanalice/<name>.md
+    prefixed = re.fullmatch(
+        rf'(?:{re.escape(BASE_PATH)})?/([^/]+\.md)',
+        path,
+        flags=re.IGNORECASE,
+    )
+    if prefixed:
+        name = prefixed.group(1)
+        if os.path.isfile(os.path.join(POSTS_DIR, name)):
+            stem = os.path.splitext(name)[0]
+            if path.startswith(BASE_PATH + '/'):
+                return f'{BASE_PATH}/posts/{stem}.html'
+            return f'/posts/{stem}.html'
+    return path
+
+
 def _rewrite_post_md_links_in_markdown(text):
     """Rewrite markdown links to posts/*.md → .html before HTML conversion."""
 
@@ -587,9 +629,9 @@ def _rewrite_post_md_links_in_markdown(text):
         url = match.group(1)
         m = re.match(r'^([^?#]*)(.*)$', url)
         path, rest = m.group(1), m.group(2)
-        if re.search(r'(?:^|/)posts/[^/]+\.md$', path, flags=re.IGNORECASE):
-            path = re.sub(r'\.md$', '.html', path, flags=re.IGNORECASE)
-            return f']({path}{rest})'
+        new_path = _rewrite_internal_post_md_path(path)
+        if new_path != path:
+            return f']({new_path}{rest})'
         return match.group(0)
 
     return re.sub(r'\]\(([^)]+)\)', repl, text)
@@ -606,10 +648,9 @@ def _rewrite_post_md_links(fragment):
             return match.group(0)
         m = re.match(r'^([^?#]*)(.*)$', url)
         path, rest = m.group(1), m.group(2)
-        # posts/foo.md, ./posts/foo.md, ../posts/foo.md, /posts/foo.md, /hanalice/posts/foo.md
-        if re.search(r'(?:^|/)posts/[^/]+\.md$', path, flags=re.IGNORECASE):
-            path = re.sub(r'\.md$', '.html', path, flags=re.IGNORECASE)
-            return f'{attr}={quote}{path}{rest}{quote}'
+        new_path = _rewrite_internal_post_md_path(path)
+        if new_path != path:
+            return f'{attr}={quote}{new_path}{rest}{quote}'
         return match.group(0)
 
     return re.sub(
