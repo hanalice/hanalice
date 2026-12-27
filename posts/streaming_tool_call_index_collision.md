@@ -41,7 +41,7 @@ issue 里贴出的累加逻辑（`accumulate_delta`）遇到首个 `tool_calls` 
 **B2：LiteLLM [#33678](https://github.com/BerriAI/litellm/issues/33678)。** `ollama_chat` 的流式输出里，每个调用的 `index` 都是 0。报告者的说明是：Ollama 一个 chunk 发一个调用，正确的序号在 `function.index`（先 0 后 1），LiteLLM 丢掉它之后自己重算；报告者对根因的分析是 `Delta` 按 chunk 构造、计数器每个 chunk 都重置（**这是报告者的分析**）。客户端按 `index` 累加，得到 `{"path": "a.rs"}{"path": "b.rs"}`，写进历史成为 `tool_calls[0].function.arguments`；下一轮代理在 `transform_request` 里对它裸调 `json.loads`，抛出 `Extra data`，被报成 `litellm.APIConnectionError`。报告者特别指出两点：错误出现在**造成损坏的那一轮之后一轮**；它读起来像网络问题，其实是 `json.JSONDecodeError`。
 
 - 状态：**#33678 仍然 open**（带 stale 标签），关联的修复 PR [#37792](https://github.com/BerriAI/litellm/pull/37792) 也仍然 open。**不能写成「已修复」。**
-- #21337 是桥接层专用的修复，报告者在 #33678 里明说它不覆盖 `ollama_chat`。
+- [#21337](https://github.com/BerriAI/litellm/pull/21337) 是桥接层专用的修复，报告者在 #33678 里明说它不覆盖 `ollama_chat`。
 
 ### 现象 C：坏 arguments 被持久化，之后每一轮都重放
 

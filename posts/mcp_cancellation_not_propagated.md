@@ -130,7 +130,7 @@ Sender 侧：ignore any response to the request that arrives afterward；未知 
 
 `respond()` 与 `cancel()` 对已终态的请求都应幂等：后到的那一侧静默返回，而不是断言。这是把现象 C 从「程序错误」降回「竞态已处理」的最小收口。
 
-#2416 仍 open；#2417 把 `assert not self._completed` 改成 `if self._completed: return`，**已关未合**。在 SDK 未合入前，Host / server 包装层至少要做到：取消路径与完成路径不要共用会炸进程的断言；同步 handler 尤其要把「返回值 → 写响应」缩进同一段可取消作用域，或在写之前检查已终态标志。**「单一终态」是本文设计主张，不是当前 1.x / 未核 v2 的承诺。**
+[#2416](https://github.com/modelcontextprotocol/python-sdk/issues/2416) 仍 open；#2417 把 `assert not self._completed` 改成 `if self._completed: return`，**已关未合**。在 SDK 未合入前，Host / server 包装层至少要做到：取消路径与完成路径不要共用会炸进程的断言；同步 handler 尤其要把「返回值 → 写响应」缩进同一段可取消作用域，或在写之前检查已终态标志。**「单一终态」是本文设计主张，不是当前 1.x / 未核 v2 的承诺。**
 
 ### 3.4 写工具取消后记 `outcome_unknown`；server 侧超时兜底；可观测
 
