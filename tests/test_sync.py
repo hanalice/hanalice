@@ -587,6 +587,75 @@ class TestRewritePostMdLinks(unittest.TestCase):
         self.assertIn('https://example.com/x.md', out)
         self.assertIn('notes/x.md', out)
 
+    def test_rewrites_existing_sibling_post_md_links(self):
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, 'sibling_post.md'), 'w').close()
+            orig = sync.POSTS_DIR
+            sync.POSTS_DIR = d
+            try:
+                html_in = (
+                    '<p><a href="sibling_post.md">a</a> '
+                    '<a href="./sibling_post.md#sec">b</a> '
+                    '<a href="sibling_post.md?x=1">c</a> '
+                    '<a href="missing_post.md">d</a> '
+                    '<a href="../README.md">e</a> '
+                    '<a href="../docs/guide.md">f</a> '
+                    '<a href="https://example.com/sibling_post.md">g</a></p>'
+                )
+                out = sync._rewrite_post_md_links(html_in)
+            finally:
+                sync.POSTS_DIR = orig
+        self.assertIn('href="posts/sibling_post.html"', out)
+        self.assertIn('href="posts/sibling_post.html#sec"', out)
+        self.assertIn('href="posts/sibling_post.html?x=1"', out)
+        self.assertIn('href="missing_post.md"', out)
+        self.assertIn('href="../README.md"', out)
+        self.assertIn('href="../docs/guide.md"', out)
+        self.assertIn('href="https://example.com/sibling_post.md"', out)
+        self.assertNotIn('href="sibling_post.md"', out)
+        self.assertNotIn('href="./sibling_post.md', out)
+
+    def test_rewrites_prefixed_sibling_404_hrefs(self):
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, 'sibling_post.md'), 'w').close()
+            orig = sync.POSTS_DIR
+            sync.POSTS_DIR = d
+            try:
+                html_in = (
+                    '<a href="/hanalice/sibling_post.md">a</a> '
+                    '<a href="/sibling_post.md#top">b</a>'
+                )
+                out = sync._rewrite_post_md_links(html_in)
+            finally:
+                sync.POSTS_DIR = orig
+        self.assertIn('href="/hanalice/posts/sibling_post.html"', out)
+        self.assertIn('href="/posts/sibling_post.html#top"', out)
+
+    def test_markdown_rewrites_existing_sibling_post_links(self):
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, 'sibling_post.md'), 'w').close()
+            orig = sync.POSTS_DIR
+            sync.POSTS_DIR = d
+            try:
+                md = (
+                    'See [sib](sibling_post.md) and [dot](./sibling_post.md#frag).\n'
+                    'Keep [readme](../README.md) and [ext](https://example.com/a.md).\n'
+                    'Keep [missing](no_such_post.md) and [nested](notes/x.md).\n'
+                    'Keep [posts](posts/other_post.md).\n'
+                )
+                out = sync._rewrite_post_md_links_in_markdown(md)
+            finally:
+                sync.POSTS_DIR = orig
+        self.assertIn('](posts/sibling_post.html)', out)
+        self.assertIn('](posts/sibling_post.html#frag)', out)
+        self.assertIn('](../README.md)', out)
+        self.assertIn('](https://example.com/a.md)', out)
+        self.assertIn('](no_such_post.md)', out)
+        self.assertIn('](notes/x.md)', out)
+        self.assertIn('](posts/other_post.html)', out)
+        self.assertNotIn('](sibling_post.md)', out)
+        self.assertNotIn('](./sibling_post.md', out)
+
     def test_render_post_rewrites_in_article_links(self):
         post = {
             'title': 'T',
@@ -600,6 +669,32 @@ class TestRewritePostMdLinks(unittest.TestCase):
         html_out = sync._render_post(post)
         self.assertIn('posts/other_post.html', html_out)
         self.assertNotIn('posts/other_post.md', html_out)
+
+    def test_render_post_rewrites_sibling_md_links_to_pages_html(self):
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, 'other_post.md'), 'w').close()
+            orig = sync.POSTS_DIR
+            sync.POSTS_DIR = d
+            try:
+                post = {
+                    'title': 'T',
+                    'date': '2026-01-01',
+                    'tags': ['Git'],
+                    'description': 'desc',
+                    'body': (
+                        'See [other](other_post.md) and '
+                        '[dot](./other_post.md#sec) for details.\n'
+                    ),
+                    'basename': 't',
+                    'path': './posts/t.md',
+                }
+                html_out = sync._render_post(post)
+            finally:
+                sync.POSTS_DIR = orig
+        self.assertIn('href="/hanalice/posts/other_post.html"', html_out)
+        self.assertIn('href="/hanalice/posts/other_post.html#sec"', html_out)
+        self.assertNotIn('href="/hanalice/other_post.md"', html_out)
+        self.assertNotIn('other_post.md', html_out)
 
     def test_render_post_includes_giscus(self):
         post = {
