@@ -2,7 +2,7 @@
 
 [← 返回仓库主页](../README.md) · [全部长文](../posts) · [标签索引](../tags) · [在线博客](https://hanalice.github.io/hanalice/) · [Discussions 讨论区](https://github.com/hanalice/hanalice/discussions)
 
-> 把 [`posts/`](../posts) 中 2026-09 起的深度技术长文（共 36 篇）按主题压成「症状 → 一句话铁律」字典。平时无需通读长文，遇到对应症状再点链接查阅原文。  
+> 把 [`posts/`](../posts) 中 2026-09 起的深度技术长文（共 37 篇）按主题压成「症状 → 一句话铁律」字典。平时无需通读长文，遇到对应症状再点链接查阅原文。  
 > 写作与维护规范见 [`docs/skills/agent_blog_writing.md`](./skills/agent_blog_writing.md)。
 
 ---
@@ -19,7 +19,7 @@
 
 ---
 
-## 二、MCP 协议、发现与运行时边界（19 篇）
+## 二、MCP 协议、发现与运行时边界（20 篇）
 
 | 文章 | 踩坑症状 | 一句话核心铁律 |
 | :--- | :--- | :--- |
@@ -28,6 +28,7 @@
 | [列表只拉了第一页](../posts/mcp_list_pagination_cursor_not_drained.md) | 第一页拉取成功，后面几页的工具从没注册上 | 只有响应里不再给出下一页游标才算结束；空游标继续拉，超限要失败告警，不能发布半份目录 |
 | [静默截断](../posts/silent_tool_result_truncation.md) | Trace 全绿但答案错，因结果被悄悄裁了半截 | 不能「静默丢溢出继续跑」，超限必须 spill/分页并给模型明确截断 marker |
 | [超过 16 MiB 的工具结果被丢掉](../posts/mcp_stdio_max_line_length_no_reply.md) | stdio 工具回了一行超过 16 MiB 的结果，旧版客户端把这行丢掉，调用一直等到自己超时 | 行长上限可以丢掉超长的一行，但不能让还在等的调用一直没有回复；3.13.0 只在能认出响应 id 时立刻失败 |
+| [子进程 stdout 混进坏字节导致后续调用永久卡死](../posts/mcp_stdio_undecodable_byte_hangs_client.md) | 子进程 `stdout` 混进非法 UTF-8 字节后，`python-sdk v2.3.0` 读循环在关流前先排空管道，导致后续所有工具调用永久挂起 | 升级到 `python-sdk v2.4.0+`（最新 `v2.4.1`），先关读流再排空管道，默认 `replace` 容错，显式 `strict` 下只单行报 `PARSE_ERROR` |
 | [一个服务连了两个客户端](../posts/mcp_server_instance_reuse_cross_client_leak.md) | 多个客户端共用同一个服务实例，回复和通知发错人 | 强制**每个连接一个独立实例**，发现被第二个连接复用就立刻失败 |
 | [回复发错了请求](../posts/mcp_request_stream_id_key_collision.md) | 数字和字符串编号被当成同一个，回复发到了别的请求上 | 编号必须保留原本类型、内外部分开、拒绝重复注册，并按所属连接清理 |
 | [长调用跑满五分钟，会话被当成空闲收掉](../posts/mcp_session_keep_alive_evicts_inflight.md) | 工具调用超过默认 5 分钟、中间不发事件时，rmcp 3.12.0 和 3.12.1 把还在执行的会话拆掉，客户端收不到结果 | 空闲超时到点时先看客户端是否还连着未完成请求的流：还连着就延长会话，离开再回收，不能无条件拆会话也不能关掉超时 |
