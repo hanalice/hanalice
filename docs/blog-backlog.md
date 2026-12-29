@@ -824,7 +824,7 @@
   - https://github.com/modelcontextprotocol/rust-sdk/releases/tag/rmcp-v3.16.0 — 2026-12-17T20:06:47Z，列出 #1647
 - **备注：** Gate PASS ready — Mon 2026-12-21 补库入库（2026-12-18 备稿、2026-12-21 复核）。**写稿禁令：** 不要把 #1647 作者报告的测试输出写成自己重跑的；不要写 3.15.0 已经修好；`tokio::spawn` 只能写成绕开问题的做法，不能写成修复；不要和 `mcp-list-changed-reload-blocks-receive-loop` 混成同一条主线；HTTP 会话模式「第一条消息必须是 `initialize` 响应」这层原因来自 #1647 正文，引用时注明出处。
 
-### [ready] 2026-12-21 | P1 | mcp-stdio-undecodable-byte-hangs-client
+### [published] 2026-12-21 | P1 | mcp-stdio-undecodable-byte-hangs-client
 - **工作标题：** 子进程 `stdout` 里混进一个坏字节，旧版 Python 客户端之后的每次调用都不再返回
 - **领域标签：** MCP Client / `stdio` 传输 / 解码错误
 - **专题归属：** **MCP Client Transport Robustness**（和已发布的 `mcp-stdio-max-line-length-no-reply` 同属 `stdio` 出错后调用方一直等，但出错的位置不同）
