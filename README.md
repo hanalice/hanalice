@@ -9,7 +9,7 @@
 
 🔗 [在线阅读](https://hanalice.github.io/hanalice/)
 
-<sub>Repo views: 680 · Site views: 101</sub>
+<sub>Repo views: 681 · Site views: 101</sub>
 
 </div>
 
@@ -26,8 +26,8 @@
 
 <!-- BLOG-POST-LIST:START -->
 - [2026-12-29] [子进程标准输出混进一个坏字节，Python MCP 客户端后续所有调用永久卡死](https://hanalice.github.io/hanalice/posts/mcp_stdio_undecodable_byte_hangs_client.html)
-- [2026-12-25] [服务端在 initialize 里顺手发了一条通知，客户端就永久连不上了](https://hanalice.github.io/hanalice/posts/mcp_initialize_handler_peer_use_hangs_connect.html)
 - [2026-12-25] [Skydive 失控了怎么办？实测 + 公开案例里的 5 个坑和避坑办法](https://hanalice.github.io/hanalice/posts/skydive_runaway_pitfalls.html)
+- [2026-12-25] [服务端在 initialize 里顺手发了一条通知，客户端就永久连不上了](https://hanalice.github.io/hanalice/posts/mcp_initialize_handler_peer_use_hangs_connect.html)
 - [2026-12-24] [OpenAI Skydive 是什么？把鼠标交给 AI 前先看懂这几件事](https://hanalice.github.io/hanalice/posts/skydive_intro_guide.html)
 - [2026-12-24] [服务器连不上了，Python MCP 客户端却报「任务被取消」](https://hanalice.github.io/hanalice/posts/mcp_streamable_http_post_failure_looks_cancelled.html)
 <!-- BLOG-POST-LIST:END -->
@@ -43,4 +43,4 @@
   <sub>Code: <a href="./LICENSE">MIT</a> · Posts & Docs: <a href="./posts/LICENSE">CC BY 4.0</a></sub>
 </p>
 
-<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-29 08:15:11 -->
+<!-- STATUS: HEALTHY, LAST_SYNC: 2026-12-30 07:51:01 -->

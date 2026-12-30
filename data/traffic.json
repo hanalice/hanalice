@@ -1,8 +1,8 @@
 {
   "repo": {
-    "total_count": 680,
-    "count_14d": 49,
-    "uniques_14d": 10,
+    "total_count": 681,
+    "count_14d": 48,
+    "uniques_14d": 8,
     "days": {
       "2026-09-04": {
         "count": 0,
@@ -463,13 +463,17 @@
       "2026-12-27": {
         "count": 10,
         "uniques": 1
+      },
+      "2026-12-28": {
+        "count": 1,
+        "uniques": 1
       }
     },
-    "updated_at": "2026-12-29T08:15:08Z"
+    "updated_at": "2026-12-30T07:50:57Z"
   },
   "site": {
     "count": 101,
     "count_unique": 101,
-    "updated_at": "2026-12-29T08:15:09Z"
+    "updated_at": "2026-12-30T07:50:58Z"
   }
 }
