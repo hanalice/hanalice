@@ -475,13 +475,17 @@
       "2026-12-30": {
         "count": 2,
         "uniques": 2
+      },
+      "2026-12-31": {
+        "count": 0,
+        "uniques": 0
       }
     },
-    "updated_at": "2026-12-31T07:54:41Z"
+    "updated_at": "2027-01-01T08:08:11Z"
   },
   "site": {
     "count": 102,
     "count_unique": 102,
-    "updated_at": "2026-12-31T07:54:42Z"
+    "updated_at": "2027-01-01T08:08:11Z"
   }
 }
